@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Logowanie użytkownika', 'http://kakuteshop.pl/login', ~{::section})}">
+<body>
+<section class="auth-page-view">
+    <div class="sunken-panel auth-card-wrapper">
+        <div class="win95-dialog-box">
+            <div class="dialog-header">
+                <svg viewBox="0 0 32 32" width="32" height="32">
+                    <circle cx="16" cy="11" r="6" fill="#ffd700" stroke="#000" stroke-width="2"/>
+                    <rect x="14" y="17" width="4" height="11" fill="#ffd700" stroke="#000" stroke-width="1.5"/>
+                    <rect x="18" y="21" width="4" height="2.5" fill="#ffd700" stroke="#000" stroke-width="1"/>
+                    <rect x="18" y="25" width="3" height="2.5" fill="#ffd700" stroke="#000" stroke-width="1"/>
+                </svg>
+                <div>
+                    <h2>Logowanie do sklepu KakuteShop 95</h2>
+                    <p>Wprowadź swój adres e-mail oraz hasło, aby uzyskać dostęp do konta.</p>
+                </div>
+            </div>
+
+            <div th:if="${message}" class="alert-box alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-box alert-error" th:text="${error}"></div>
+            <div th:if="${param.error}" class="alert-box alert-error">
+                Nieprawidłowy adres e-mail lub hasło, albo konto nie zostało jeszcze aktywowane.
+            </div>
+            <div th:if="${param.logout}" class="alert-box alert-success">
+                Zostałeś pomyślnie wylogowany z systemu.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="win95-form">
+                <div class="form-row">
+                    <label for="username">Adres e-mail:</label>
+                    <input type="email" id="username" name="username" class="win95-input" placeholder="jan.kowalski@domena.pl" required autofocus>
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Hasło:</label>
+                    <input type="password" id="password" name="password" class="win95-input" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="win95-btn primary-btn">Zaloguj się</button>
+                    <a th:href="@{/}" class="win95-btn">Anuluj</a>
+                </div>
+            </form>
+
+            <hr class="win95-hr">
+
+            <div class="auth-switch-footer">
+                <span>Nie masz jeszcze konta w naszym sklepie?</span>
+                <a th:href="@{/register}" class="win95-btn">Przejdź do rejestracji →</a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

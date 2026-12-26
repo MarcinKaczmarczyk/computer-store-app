@@ -1,0 +1,3346 @@
+{
+  "manufacturers": [
+    {
+      "name": "ASUS",
+      "description": "Producent laptopów, komputerów, komponentów PC i peryferiów.",
+      "logoUrl": "https://cdn.example.com/logos/asus.png",
+      "websiteUrl": "https://www.asus.com/pl"
+    },
+    {
+      "name": "Lenovo",
+      "description": "Producent laptopów biznesowych, gamingowych, komputerów i tabletów.",
+      "logoUrl": "https://cdn.example.com/logos/lenovo.png",
+      "websiteUrl": "https://www.lenovo.com/pl"
+    },
+    {
+      "name": "MSI",
+      "description": "Producent sprzętu gamingowego, laptopów i podzespołów komputerowych.",
+      "logoUrl": "https://cdn.example.com/logos/msi.png",
+      "websiteUrl": "https://pl.msi.com"
+    },
+    {
+      "name": "Acer",
+      "description": "Producent laptopów, komputerów stacjonarnych i monitorów.",
+      "logoUrl": "https://cdn.example.com/logos/acer.png",
+      "websiteUrl": "https://www.acer.com/pl-pl"
+    },
+    {
+      "name": "HP",
+      "description": "Producent komputerów osobistych, biznesowych i akcesoriów.",
+      "logoUrl": "https://cdn.example.com/logos/hp.png",
+      "websiteUrl": "https://www.hp.com/pl-pl"
+    },
+    {
+      "name": "Dell",
+      "description": "Producent rozwiązań komputerowych dla biznesu i użytkowników domowych.",
+      "logoUrl": "https://cdn.example.com/logos/dell.png",
+      "websiteUrl": "https://www.dell.com/pl-pl"
+    },
+    {
+      "name": "Apple",
+      "description": "Producent urządzeń iPad, Mac oraz dedykowanych akcesoriów.",
+      "logoUrl": "https://cdn.example.com/logos/apple.png",
+      "websiteUrl": "https://www.apple.com/pl"
+    },
+    {
+      "name": "Microsoft",
+      "description": "Producent urządzeń z rodziny Surface i akcesoriów komputerowych.",
+      "logoUrl": "https://cdn.example.com/logos/microsoft.png",
+      "websiteUrl": "https://www.microsoft.com/pl-pl"
+    },
+    {
+      "name": "Samsung",
+      "description": "Producent tabletów, monitorów, dysków SSD i elektroniki użytkowej.",
+      "logoUrl": "https://cdn.example.com/logos/samsung.png",
+      "websiteUrl": "https://www.samsung.com/pl"
+    },
+    {
+      "name": "Huawei",
+      "description": "Producent tabletów i elektroniki mobilnej.",
+      "logoUrl": "https://cdn.example.com/logos/huawei.png",
+      "websiteUrl": "https://consumer.huawei.com/pl"
+    },
+    {
+      "name": "Logitech",
+      "description": "Producent peryferiów komputerowych, myszy, klawiatur i głośników.",
+      "logoUrl": "https://cdn.example.com/logos/logitech.png",
+      "websiteUrl": "https://www.logitech.com/pl-pl"
+    },
+    {
+      "name": "HyperX",
+      "description": "Producent akcesoriów gamingowych dla graczy.",
+      "logoUrl": "https://cdn.example.com/logos/hyperx.png",
+      "websiteUrl": "https://hyperx.com"
+    },
+    {
+      "name": "Gigabyte",
+      "description": "Producent płyt głównych, kart graficznych i zestawów PC.",
+      "logoUrl": "https://cdn.example.com/logos/gigabyte.png",
+      "websiteUrl": "https://www.gigabyte.com/pl"
+    },
+    {
+      "name": "Intel",
+      "description": "Producent procesorów i technologii komputerowych.",
+      "logoUrl": "https://cdn.example.com/logos/intel.png",
+      "websiteUrl": "https://www.intel.pl"
+    },
+    {
+      "name": "AMD",
+      "description": "Producent procesorów Ryzen oraz układów graficznych.",
+      "logoUrl": "https://cdn.example.com/logos/amd.png",
+      "websiteUrl": "https://www.amd.com/pl.html"
+    },
+    {
+      "name": "Corsair",
+      "description": "Producent pamięci RAM, peryferiów i komponentów dla graczy.",
+      "logoUrl": "https://cdn.example.com/logos/corsair.png",
+      "websiteUrl": "https://www.corsair.com/pl/pl"
+    },
+    {
+      "name": "Kingston",
+      "description": "Producent pamięci RAM, dysków SSD i nośników danych.",
+      "logoUrl": "https://cdn.example.com/logos/kingston.png",
+      "websiteUrl": "https://www.kingston.com/poland/pl"
+    },
+    {
+      "name": "GOODRAM",
+      "description": "Polski producent pamięci komputerowych i dysków SSD.",
+      "logoUrl": "https://cdn.example.com/logos/goodram.png",
+      "websiteUrl": "https://www.goodram.com/pl"
+    },
+    {
+      "name": "WD",
+      "description": "Western Digital — producent dysków wewnętrznych i zewnętrznych.",
+      "logoUrl": "https://cdn.example.com/logos/wd.png",
+      "websiteUrl": "https://www.westerndigital.com/pl-pl"
+    },
+    {
+      "name": "Seagate",
+      "description": "Producent dysków twardych i zewnętrznych magazynów danych.",
+      "logoUrl": "https://cdn.example.com/logos/seagate.png",
+      "websiteUrl": "https://www.seagate.com/pl/pl"
+    },
+    {
+      "name": "Targus",
+      "description": "Producent toreb, etui i akcesoriów do laptopów oraz tabletów.",
+      "logoUrl": "https://cdn.example.com/logos/targus.png",
+      "websiteUrl": "https://eu.targus.com"
+    },
+    {
+      "name": "Qoltec",
+      "description": "Producent zasilaczy, baterii i akcesoriów komputerowych.",
+      "logoUrl": "https://cdn.example.com/logos/qoltec.png",
+      "websiteUrl": "https://www.qoltec.pl"
+    },
+    {
+      "name": "Green Cell",
+      "description": "Producent baterii do laptopów oraz ładowarek sieciowych.",
+      "logoUrl": "https://cdn.example.com/logos/greencell.png",
+      "websiteUrl": "https://greencell.global/pl"
+    },
+    {
+      "name": "JBL",
+      "description": "Producent sprzętu audio i głośników bezprzewodowych.",
+      "logoUrl": "https://cdn.example.com/logos/jbl.png",
+      "websiteUrl": "https://pl.jbl.com"
+    },
+    {
+      "name": "TP-Link",
+      "description": "Producent urządzeń sieciowych i kart Wi-Fi USB.",
+      "logoUrl": "https://cdn.example.com/logos/tplink.png",
+      "websiteUrl": "https://www.tp-link.com/pl"
+    },
+    {
+      "name": "Spigen",
+      "description": "Producent etui ochronnych i szkieł hartowanych.",
+      "logoUrl": "https://cdn.example.com/logos/spigen.png",
+      "websiteUrl": "https://www.spigen.com"
+    },
+    {
+      "name": "3mk",
+      "description": "Producent folii i szkieł ochronnych na ekrany urządzeń mobilnych.",
+      "logoUrl": "https://cdn.example.com/logos/3mk.png",
+      "websiteUrl": "https://3mk.pl"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "Procesor",
+      "dataType": "TEXT",
+      "unit": null
+    },
+    {
+      "name": "Pamięć RAM",
+      "dataType": "INTEGER",
+      "unit": "GB"
+    },
+    {
+      "name": "Pojemność dysku",
+      "dataType": "INTEGER",
+      "unit": "GB"
+    },
+    {
+      "name": "Karta graficzna",
+      "dataType": "TEXT",
+      "unit": null
+    },
+    {
+      "name": "Przekątna ekranu",
+      "dataType": "DECIMAL",
+      "unit": "cal"
+    },
+    {
+      "name": "Rozdzielczość ekranu",
+      "dataType": "TEXT",
+      "unit": null
+    },
+    {
+      "name": "Częstotliwość odświeżania",
+      "dataType": "INTEGER",
+      "unit": "Hz"
+    },
+    {
+      "name": "System operacyjny",
+      "dataType": "TEXT",
+      "unit": null
+    },
+    {
+      "name": "Łączność bezprzewodowa",
+      "dataType": "BOOLEAN",
+      "unit": null
+    },
+    {
+      "name": "Interfejs",
+      "dataType": "TEXT",
+      "unit": null
+    },
+    {
+      "name": "Moc",
+      "dataType": "INTEGER",
+      "unit": "W"
+    },
+    {
+      "name": "Pojemność baterii",
+      "dataType": "INTEGER",
+      "unit": "mAh"
+    },
+    {
+      "name": "Kolor",
+      "dataType": "TEXT",
+      "unit": null
+    },
+    {
+      "name": "Gwarancja",
+      "dataType": "INTEGER",
+      "unit": "mies."
+    }
+  ],
+  "categories": [
+    {
+      "name": "Laptopy i komputery",
+      "slug": "laptopy-i-komputery",
+      "description": "Laptopy, komputery stacjonarne oraz tablety.",
+      "parentSlug": null,
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Sprzęt PC",
+      "slug": "sprzet-pc",
+      "description": "Peryferia oraz podzespoły komputerowe.",
+      "parentSlug": null,
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Akcesoria",
+      "slug": "akcesoria",
+      "description": "Akcesoria do laptopów, tabletów i urządzeń mobilnych.",
+      "parentSlug": null,
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Laptopy",
+      "slug": "laptopy",
+      "description": "Notebooki i ultrabooki do pracy, nauki i rozrywki.",
+      "parentSlug": "laptopy-i-komputery",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Komputery",
+      "slug": "komputery",
+      "description": "Zestawy komputerowe stacjonarne do domu, biura i gier.",
+      "parentSlug": "laptopy-i-komputery",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Tablety",
+      "slug": "tablety",
+      "description": "Tablety z systemem iPadOS, Android oraz Windows.",
+      "parentSlug": "laptopy-i-komputery",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Peryferia PC",
+      "slug": "peryferia-pc",
+      "description": "Monitory, myszki, klawiatury i urządzenia wskazujące.",
+      "parentSlug": "sprzet-pc",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Części PC",
+      "slug": "czesci-pc",
+      "description": "Podzespoły bazowe do budowy i modernizacji komputera.",
+      "parentSlug": "sprzet-pc",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Akcesoria do laptopów",
+      "slug": "akcesoria-do-laptopow",
+      "description": "Zasilacze, baterie, etui, karty sieciowe i dyski zewnętrzne.",
+      "parentSlug": "akcesoria",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Akcesoria do tabletów",
+      "slug": "akcesoria-do-tabletow",
+      "description": "Etui ochronne, szkła na ekran i głośniki przenośne.",
+      "parentSlug": "akcesoria",
+      "attributes": [
+      ]
+    },
+    {
+      "name": "Laptopy do gier",
+      "slug": "laptopy-do-gier",
+      "description": "Wydajne laptopy gamingowe z dedykowanymi układami graficznymi.",
+      "parentSlug": "laptopy",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Karta graficzna",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 4
+        },
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 5
+        },
+        {
+          "attributeName": "Częstotliwość odświeżania",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 6
+        }
+      ]
+    },
+    {
+      "name": "Laptopy biznesowe",
+      "slug": "laptopy-biznesowe",
+      "description": "Lekkie i bezpieczne notebooki do pracy biurowej i mobilnej.",
+      "parentSlug": "laptopy",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 4
+        },
+        {
+          "attributeName": "System operacyjny",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 5
+        }
+      ]
+    },
+    {
+      "name": "Laptopy do domu",
+      "slug": "laptopy-do-domu",
+      "description": "Uniwersalne laptopy do codziennego użytku, nauki i multimediów.",
+      "parentSlug": "laptopy",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "name": "Laptopy AI",
+      "slug": "laptopy-ai",
+      "description": "Nowoczesne laptopy Copilot+ PC z wbudowanym układem NPU.",
+      "parentSlug": "laptopy",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 4
+        },
+        {
+          "attributeName": "System operacyjny",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 5
+        }
+      ]
+    },
+    {
+      "name": "Komputery stacjonarne",
+      "slug": "komputery-stacjonarne",
+      "description": "Uniwersalne komputery PC do domu i nauki.",
+      "parentSlug": "komputery",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "System operacyjny",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "name": "Komputery dla graczy",
+      "slug": "komputery-dla-graczy",
+      "description": "Wydajne desktopy gamingowe z chłodzeniem i mocnymi kartami GPU.",
+      "parentSlug": "komputery",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Karta graficzna",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "name": "Komputery do firmy",
+      "slug": "komputery-do-firmy",
+      "description": "Niezawodne stacje robocze i komputery biurowe.",
+      "parentSlug": "komputery",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "System operacyjny",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "name": "Tablety Apple iPad",
+      "slug": "tablety-apple-ipad",
+      "description": "Tablety Apple iPad, iPad Air oraz iPad Pro.",
+      "parentSlug": "tablety",
+      "attributes": [
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Tablety z Androidem",
+      "slug": "tablety-z-androidem",
+      "description": "Tablety z systemem Google Android.",
+      "parentSlug": "tablety",
+      "attributes": [
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Surface",
+      "slug": "microsoft-surface",
+      "description": "Urządzenia 2w1 Microsoft Surface Pro i Surface Go.",
+      "parentSlug": "tablety",
+      "attributes": [
+        {
+          "attributeName": "Procesor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        },
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "name": "Monitory",
+      "slug": "monitory",
+      "description": "Monitory biurowe, gamingowe i graficzne.",
+      "parentSlug": "peryferia-pc",
+      "attributes": [
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Rozdzielczość ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Częstotliwość odświeżania",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Myszki",
+      "slug": "myszki",
+      "description": "Myszki przewodowe i bezprzewodowe do pracy i gier.",
+      "parentSlug": "peryferia-pc",
+      "attributes": [
+        {
+          "attributeName": "Łączność bezprzewodowa",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Klawiatury",
+      "slug": "klawiatury",
+      "description": "Klawiatury mechaniczne i membranowe.",
+      "parentSlug": "peryferia-pc",
+      "attributes": [
+        {
+          "attributeName": "Łączność bezprzewodowa",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Dyski",
+      "slug": "dyski",
+      "description": "Wewnętrzne dyski SSD NVMe, SATA oraz HDD.",
+      "parentSlug": "czesci-pc",
+      "attributes": [
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Karty graficzne",
+      "slug": "karty-graficzne",
+      "description": "Karty graficzne NVIDIA GeForce oraz AMD Radeon.",
+      "parentSlug": "czesci-pc",
+      "attributes": [
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Pamięci RAM",
+      "slug": "pamieci-ram",
+      "description": "Moduły pamięci operacyjnej DDR4 oraz DDR5.",
+      "parentSlug": "czesci-pc",
+      "attributes": [
+        {
+          "attributeName": "Pamięć RAM",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Procesory",
+      "slug": "procesory",
+      "description": "Procesory Intel Core oraz AMD Ryzen.",
+      "parentSlug": "czesci-pc",
+      "attributes": [
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Moc",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Płyty główne",
+      "slug": "plyty-glowne",
+      "description": "Płyty główne ATX, microATX i Mini-ITX.",
+      "parentSlug": "czesci-pc",
+      "attributes": [
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Karty sieciowe USB",
+      "slug": "karty-sieciowe-usb",
+      "description": "Zewnętrzne karty sieciowe Wi-Fi i Ethernet pod USB.",
+      "parentSlug": "akcesoria-do-laptopow",
+      "attributes": [
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Adaptery zasilania",
+      "slug": "adaptery-zasilania",
+      "description": "Zasilacze sieciowe i ładowarki USB-C do laptopów.",
+      "parentSlug": "akcesoria-do-laptopow",
+      "attributes": [
+        {
+          "attributeName": "Moc",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Baterie do laptopów",
+      "slug": "baterie-do-laptopow",
+      "description": "Akumulatory zamienne i oryginalne do notebooków.",
+      "parentSlug": "akcesoria-do-laptopow",
+      "attributes": [
+        {
+          "attributeName": "Pojemność baterii",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Etui na laptopa",
+      "slug": "etui-na-laptopa",
+      "description": "Pokrowce ochronne i rękawy na laptopy.",
+      "parentSlug": "akcesoria-do-laptopow",
+      "attributes": [
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Kolor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Dyski zewnętrzne",
+      "slug": "dyski-zewnetrzne",
+      "description": "Przenośne dyski SSD i HDD na USB.",
+      "parentSlug": "akcesoria-do-laptopow",
+      "attributes": [
+        {
+          "attributeName": "Pojemność dysku",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Interfejs",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Etui do tabletów",
+      "slug": "etui-do-tabletow",
+      "description": "Okładki i pokrowce ochronne do tabletów.",
+      "parentSlug": "akcesoria-do-tabletow",
+      "attributes": [
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Kolor",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Głośniki przenośne",
+      "slug": "glosniki-przenosne",
+      "description": "Mobilne głośniki Bluetooth do tabletów i smartfonów.",
+      "parentSlug": "akcesoria-do-tabletow",
+      "attributes": [
+        {
+          "attributeName": "Moc",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Łączność bezprzewodowa",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 2
+        },
+        {
+          "attributeName": "Kolor",
+          "required": false,
+          "filterable": true,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "name": "Ochrona ekranu",
+      "slug": "ochrona-ekranu",
+      "description": "Szkła hartowane i folie ochronne na tablety.",
+      "parentSlug": "akcesoria-do-tabletow",
+      "attributes": [
+        {
+          "attributeName": "Przekątna ekranu",
+          "required": true,
+          "filterable": true,
+          "displayOrder": 1
+        },
+        {
+          "attributeName": "Gwarancja",
+          "required": false,
+          "filterable": false,
+          "displayOrder": 2
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "ASUS ROG Strix G16 G614",
+      "slug": "asus-rog-strix-g16-g614",
+      "sku": "SKU-001",
+      "ean": "5901000000010",
+      "shortDescription": "Laptop gamingowy 16 cali z ekranem 165 Hz i grafiką RTX 4060.",
+      "description": "Wydajny laptop dla graczy z procesorem Intel Core i7, 16 GB RAM DDR5 oraz szybkim dyskiem SSD 1 TB.",
+      "price": 6499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 12,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-gier",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "Intel Core i7-13650HX",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "Karta graficzna": "NVIDIA GeForce RTX 4060",
+        "Przekątna ekranu": "16.0",
+        "Częstotliwość odświeżania": "165"
+      },
+      "images": [
+        "/images/products/asus-rog-strix-g16-g614.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo Legion Pro 5 16IRX9",
+      "slug": "lenovo-legion-pro-5-16irx9",
+      "sku": "SKU-002",
+      "ean": "5901000000027",
+      "shortDescription": "Laptop gamingowy z matrycą WQXGA 240 Hz i RTX 4070.",
+      "description": "Zaawansowany układ chłodzenia ColdFront i mocne podzespoły do najbardziej wymagających gier AAA.",
+      "price": 7899.00,
+      "vatRate": 23.00,
+      "stockQuantity": 8,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-gier",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Procesor": "Intel Core i7-14700HX",
+        "Pamięć RAM": "32",
+        "Pojemność dysku": "1000",
+        "Karta graficzna": "NVIDIA GeForce RTX 4070",
+        "Przekątna ekranu": "16.0",
+        "Częstotliwość odświeżania": "240"
+      },
+      "images": [
+        "/images/products/lenovo-legion-pro-5-16irx9.jpg"
+      ]
+    },
+    {
+      "name": "MSI Katana 15 B13V",
+      "slug": "msi-katana-15-b13v",
+      "sku": "SKU-003",
+      "ean": "5901000000034",
+      "shortDescription": "Laptop dla graczy 15,6 cala 144 Hz z RTX 4060.",
+      "description": "Klasyczny laptop gamingowy MSI z podświetlaną klawiaturą RGB i szybkim dyskiem NVMe.",
+      "price": 4999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 19,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-gier",
+      "manufacturerName": "MSI",
+      "attributes": {
+        "Procesor": "Intel Core i7-13620H",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Karta graficzna": "NVIDIA GeForce RTX 4060",
+        "Przekątna ekranu": "15.6",
+        "Częstotliwość odświeżania": "144"
+      },
+      "images": [
+        "/images/products/msi-katana-15-b13v.png"
+      ]
+    },
+    {
+      "name": "Acer Nitro V 15 ANV15",
+      "slug": "acer-nitro-v-15-anv15",
+      "sku": "SKU-004",
+      "ean": "5901000000041",
+      "shortDescription": "Budżetowy laptop gamingowy z AMD Ryzen 7 i RTX 4050.",
+      "description": "Świetny stosunek ceny do możliwości w grach sieciowych i tytułach e-sportowych.",
+      "price": 3999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 24,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-gier",
+      "manufacturerName": "Acer",
+      "attributes": {
+        "Procesor": "AMD Ryzen 7 7735HS",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Karta graficzna": "NVIDIA GeForce RTX 4050",
+        "Przekątna ekranu": "15.6",
+        "Częstotliwość odświeżania": "144"
+      },
+      "images": [
+        "/images/products/acer-nitro-v-15-anv15.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo ThinkPad T14 Gen 5",
+      "slug": "lenovo-thinkpad-t14-gen-5",
+      "sku": "SKU-005",
+      "ean": "5901000000058",
+      "shortDescription": "Biznesowy ultrabook 14 cali z czytnikiem linii papilarnych i Windows 11 Pro.",
+      "description": "Legendarna wytrzymałość serii ThinkPad, matowy ekran IPS oraz rozbudowane funkcje bezpieczeństwa.",
+      "price": 6299.00,
+      "vatRate": 23.00,
+      "stockQuantity": 15,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-biznesowe",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Procesor": "Intel Core Ultra 7 155U",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "14.0",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/lenovo-thinkpad-t14-gen-5.jpg"
+      ]
+    },
+    {
+      "name": "Dell Latitude 5550",
+      "slug": "dell-latitude-5550",
+      "sku": "SKU-006",
+      "ean": "5901000000065",
+      "shortDescription": "Notebook korporacyjny 15,6 cala z pełną klawiaturą numeryczną.",
+      "description": "Komputer stworzony do pracy biurowej z długim czasem pracy na baterii i obsługą stacji dokujących USB-C.",
+      "price": 5499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 20,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-biznesowe",
+      "manufacturerName": "Dell",
+      "attributes": {
+        "Procesor": "Intel Core Ultra 5 125U",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "15.6",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/dell-latitude-5550.jpg"
+      ]
+    },
+    {
+      "name": "HP EliteBook 840 G11",
+      "slug": "hp-elitebook-840-g11",
+      "sku": "SKU-007",
+      "ean": "5901000000072",
+      "shortDescription": "Aluminiowy laptop biznesowy 14 cali z zabezpieczeniami HP Wolf Security.",
+      "description": "Smukła obudowa, kamera 5 MP do wideokonferencji i wysoka kultura pracy w podróży.",
+      "price": 6799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 10,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-biznesowe",
+      "manufacturerName": "HP",
+      "attributes": {
+        "Procesor": "Intel Core Ultra 7 155H",
+        "Pamięć RAM": "32",
+        "Pojemność dysku": "1000",
+        "Przekątna ekranu": "14.0",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/hp-elitebook-840-g11.jpg"
+      ]
+    },
+    {
+      "name": "ASUS ExpertBook B5 B5404",
+      "slug": "asus-expertbook-b5-b5404",
+      "sku": "SKU-008",
+      "ean": "5901000000089",
+      "shortDescription": "Ultralekki laptop biznesowy o wadze poniżej 1,3 kg.",
+      "description": "Certyfikat odporności militarnej MIL-STD-810H oraz pełny zestaw portów komunikacyjnych.",
+      "price": 5199.00,
+      "vatRate": 23.00,
+      "stockQuantity": 11,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-biznesowe",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "Intel Core Ultra 5 125H",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "14.0",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/asus-expertbook-b5-b5404.jpg"
+      ]
+    },
+    {
+      "name": "Acer Aspire 5 A515",
+      "slug": "acer-aspire-5-a515",
+      "sku": "SKU-009",
+      "ean": "5901000000096",
+      "shortDescription": "Wszechstronny laptop do domu i nauki z ekranem Full HD 15,6 cala.",
+      "description": "Cichy i energooszczędny laptop do przeglądania internetu, filmów i pakietu biurowego.",
+      "price": 2699.00,
+      "vatRate": 23.00,
+      "stockQuantity": 35,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-domu",
+      "manufacturerName": "Acer",
+      "attributes": {
+        "Procesor": "Intel Core i5-1335U",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "15.6"
+      },
+      "images": [
+        "/images/products/acer-aspire-5-a515.jpg"
+      ]
+    },
+    {
+      "name": "HP Pavilion 15-eh3000",
+      "slug": "hp-pavilion-15-eh3000",
+      "sku": "SKU-010",
+      "ean": "5901000000102",
+      "shortDescription": "Multimedialny laptop domowy z procesorem AMD Ryzen 5.",
+      "description": "Głośniki dostrojone przez B\u0026O oraz szybkie ładowanie HP Fast Charge.",
+      "price": 2899.00,
+      "vatRate": 23.00,
+      "stockQuantity": 28,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-domu",
+      "manufacturerName": "HP",
+      "attributes": {
+        "Procesor": "AMD Ryzen 5 7530U",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "15.6"
+      },
+      "images": [
+        "/images/products/hp-pavilion-15-eh3000.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo IdeaPad Slim 3 15IAH8",
+      "slug": "lenovo-ideapad-slim-3-15iah8",
+      "sku": "SKU-011",
+      "ean": "5901000000119",
+      "shortDescription": "Smukły laptop 15,6 cala idealny dla studenta i całej rodziny.",
+      "description": "Lekka konstrukcja z fizyczną przesłoną kamery i matowym ekranem chroniącym wzrok.",
+      "price": 2399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 40,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-domu",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Procesor": "Intel Core i5-12450H",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "15.6"
+      },
+      "images": [
+        "/images/products/lenovo-ideapad-slim-3-15iah8.png"
+      ]
+    },
+    {
+      "name": "ASUS Vivobook 16 X1605",
+      "slug": "asus-vivobook-16-x1605",
+      "sku": "SKU-012",
+      "ean": "5901000000126",
+      "shortDescription": "Laptop domowy z dużym ekranem 16 cali w proporcjach 16:10.",
+      "description": "Większa przestrzeń robocza w pionie ułatwia pracę z dokumentami i arkuszami.",
+      "price": 3099.00,
+      "vatRate": 23.00,
+      "stockQuantity": 22,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-do-domu",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "AMD Ryzen 7 7730U",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "Przekątna ekranu": "16.0"
+      },
+      "images": [
+        "/images/products/asus-vivobook-16-x1605.jpg"
+      ]
+    },
+    {
+      "name": "ASUS Vivobook S 15 OLED Copilot+",
+      "slug": "asus-vivobook-s-15-oled-copilot",
+      "sku": "SKU-013",
+      "ean": "5901000000133",
+      "shortDescription": "Laptop AI z procesorem Snapdragon X Elite i matrycą OLED 120 Hz.",
+      "description": "Dedykowany klawisz Copilot, jednostka NPU 45 TOPS i do 18 godzin pracy na baterii.",
+      "price": 5499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 14,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-ai",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "Qualcomm Snapdragon X Elite",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "Przekątna ekranu": "15.6",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/asus-vivobook-s-15-oled-copilot.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo Yoga Slim 7x Gen 9",
+      "slug": "lenovo-yoga-slim-7x-gen-9",
+      "sku": "SKU-014",
+      "ean": "5901000000140",
+      "shortDescription": "Ultrabook AI z dotykowym ekranem OLED 14,5 cala.",
+      "description": "Akceleracja funkcji sztucznej inteligencji lokalnie na urządzeniu bez obciążania CPU.",
+      "price": 5999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 9,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-ai",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Procesor": "Qualcomm Snapdragon X Elite",
+        "Pamięć RAM": "32",
+        "Pojemność dysku": "1000",
+        "Przekątna ekranu": "14.5",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/lenovo-yoga-slim-7x-gen-9.png"
+      ]
+    },
+    {
+      "name": "Microsoft Surface Laptop 7 13.8",
+      "slug": "microsoft-surface-laptop-7-13-8",
+      "sku": "SKU-015",
+      "ean": "5901000000157",
+      "shortDescription": "Flagowy laptop Copilot+ PC od Microsoft z ekranem PixelSense Flow.",
+      "description": "Aluminiowa obudowa, dotykowy ekran 120 Hz i zaawansowane funkcje AI w systemie Windows 11.",
+      "price": 6399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 11,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-ai",
+      "manufacturerName": "Microsoft",
+      "attributes": {
+        "Procesor": "Qualcomm Snapdragon X Plus",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "13.8",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/microsoft-surface-laptop-7-13-8.jpg"
+      ]
+    },
+    {
+      "name": "Dell XPS 13 9345 AI",
+      "slug": "dell-xps-13-9345-ai",
+      "sku": "SKU-016",
+      "ean": "5901000000164",
+      "shortDescription": "Kompaktowy ultrabook AI 13,4 cala wykonany z aluminium i szkła.",
+      "description": "Bezramkowy ekran InfinityEdge i ekstremalna mobilność wspierana układami NPU.",
+      "price": 6999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 7,
+      "status": "ACTIVE",
+      "categorySlug": "laptopy-ai",
+      "manufacturerName": "Dell",
+      "attributes": {
+        "Procesor": "Qualcomm Snapdragon X Elite",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "13.4",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/dell-xps-13-9345-ai.webp"
+      ]
+    },
+    {
+      "name": "Dell Inspiron 3030 Tower",
+      "slug": "dell-inspiron-3030-tower",
+      "sku": "SKU-017",
+      "ean": "5901000000171",
+      "shortDescription": "Komputer stacjonarny Tower z Intel Core i5 i 16 GB RAM.",
+      "description": "Cichy zestaw domowy z wbudowanym Wi-Fi 6 i szybkim dyskiem SSD M.2.",
+      "price": 3199.00,
+      "vatRate": 23.00,
+      "stockQuantity": 16,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-stacjonarne",
+      "manufacturerName": "Dell",
+      "attributes": {
+        "Procesor": "Intel Core i5-14400",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/dell-inspiron-3030-tower.jpg"
+      ]
+    },
+    {
+      "name": "HP Pavilion Desktop TP01",
+      "slug": "hp-pavilion-desktop-tp01",
+      "sku": "SKU-018",
+      "ean": "5901000000188",
+      "shortDescription": "Domowy komputer PC z procesorem AMD Ryzen 5 i dyskiem 1 TB.",
+      "description": "Elegancka srebrna obudowa oraz komplet portów USB na przednim panelu.",
+      "price": 2999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 18,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-stacjonarne",
+      "manufacturerName": "HP",
+      "attributes": {
+        "Procesor": "AMD Ryzen 5 5600G",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/hp-pavilion-desktop-tp01.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo IdeaCentre 5 14IRB8",
+      "slug": "lenovo-ideacentre-5-14irb8",
+      "sku": "SKU-019",
+      "ean": "5901000000195",
+      "shortDescription": "Kompaktowy komputer domowy 13,6 L z Intel Core i7.",
+      "description": "Wysoka kultura pracy i łatwa rozbudowa w przyszłości.",
+      "price": 3699.00,
+      "vatRate": 23.00,
+      "stockQuantity": 12,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-stacjonarne",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Procesor": "Intel Core i7-13700",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/lenovo-ideacentre-5-14irb8.jpg"
+      ]
+    },
+    {
+      "name": "ASUS S500SE Tower",
+      "slug": "asus-s500se-tower",
+      "sku": "SKU-020",
+      "ean": "5901000000201",
+      "shortDescription": "Komputer stacjonarny do domu i nauki z certyfikatem Energy Star.",
+      "description": "Kondensatory klasy serwerowej zapewniają wieloletnią niezawodność.",
+      "price": 2599.00,
+      "vatRate": 23.00,
+      "stockQuantity": 21,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-stacjonarne",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "Intel Core i3-13100",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "System operacyjny": "Windows 11 Home"
+      },
+      "images": [
+        "/images/products/asus-s500se-tower.jpg"
+      ]
+    },
+    {
+      "name": "MSI MAG Infinite S3 14NUC5",
+      "slug": "msi-mag-infinite-s3-14nuc5",
+      "sku": "SKU-021",
+      "ean": "5901000000218",
+      "shortDescription": "Komputer gamingowy z grafiką RTX 4060 i podświetleniem Mystic Light.",
+      "description": "Przeszklony panel boczny i zoptymalizowany przepływ powietrza dla graczy.",
+      "price": 5299.00,
+      "vatRate": 23.00,
+      "stockQuantity": 14,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-dla-graczy",
+      "manufacturerName": "MSI",
+      "attributes": {
+        "Procesor": "Intel Core i5-14400F",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "Karta graficzna": "NVIDIA GeForce RTX 4060"
+      },
+      "images": [
+        "/images/products/msi-mag-infinite-s3-14nuc5.jpg"
+      ]
+    },
+    {
+      "name": "ASUS ROG Strix G13CHR",
+      "slug": "asus-rog-strix-g13chr",
+      "sku": "SKU-022",
+      "ean": "5901000000225",
+      "shortDescription": "Desktop dla graczy z procesorem Intel Core i7 oraz RTX 4070.",
+      "description": "Stworzony do rozgrywki w rozdzielczości 1440p przy wysokich ustawieniach detali.",
+      "price": 7499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 7,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-dla-graczy",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "Intel Core i7-14700F",
+        "Pamięć RAM": "32",
+        "Pojemność dysku": "1000",
+        "Karta graficzna": "NVIDIA GeForce RTX 4070"
+      },
+      "images": [
+        "/images/products/asus-rog-strix-g13chr.png"
+      ]
+    },
+    {
+      "name": "Acer Predator Orion 3000 PO3-655",
+      "slug": "acer-predator-orion-3000-po3-655",
+      "sku": "SKU-023",
+      "ean": "5901000000232",
+      "shortDescription": "Kompaktowy komputer gamingowy Predator z wentylatorami FrostBlade.",
+      "description": "Mocna konfiguracja zamknięta w efektownej obudowie ze szkłem hartowanym.",
+      "price": 6499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 9,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-dla-graczy",
+      "manufacturerName": "Acer",
+      "attributes": {
+        "Procesor": "Intel Core i7-14700F",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "1000",
+        "Karta graficzna": "NVIDIA GeForce RTX 4060 Ti"
+      },
+      "images": [
+        "/images/products/acer-predator-orion-3000-po3-655.jpg"
+      ]
+    },
+    {
+      "name": "Gigabyte AORUS Model X Gaming",
+      "slug": "gigabyte-aorus-model-x-gaming",
+      "sku": "SKU-024",
+      "ean": "5901000000249",
+      "shortDescription": "Flagowy komputer PC z Ryzen 7 7800X3D i RTX 4070 Super.",
+      "description": "Bezkompromisowa wydajność w grach e-sportowych i produkcjach 4K.",
+      "price": 8999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 5,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-dla-graczy",
+      "manufacturerName": "Gigabyte",
+      "attributes": {
+        "Procesor": "AMD Ryzen 7 7800X3D",
+        "Pamięć RAM": "32",
+        "Pojemność dysku": "2000",
+        "Karta graficzna": "NVIDIA GeForce RTX 4070 SUPER"
+      },
+      "images": [
+        "/images/products/gigabyte-aorus-model-x-gaming.jpg"
+      ]
+    },
+    {
+      "name": "Dell OptiPlex 7020 SFF",
+      "slug": "dell-optiplex-7020-sff",
+      "sku": "SKU-025",
+      "ean": "5901000000256",
+      "shortDescription": "Komputer biurowy Small Form Factor z Windows 11 Pro.",
+      "description": "Kompaktowa obudowa SFF idealna na każde stanowisko biurowe.",
+      "price": 3599.00,
+      "vatRate": 23.00,
+      "stockQuantity": 25,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-do-firmy",
+      "manufacturerName": "Dell",
+      "attributes": {
+        "Procesor": "Intel Core i5-14500",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/dell-optiplex-7020-sff.png"
+      ]
+    },
+    {
+      "name": "HP ProDesk 400 G9 SFF",
+      "slug": "hp-prodesk-400-g9-sff",
+      "sku": "SKU-026",
+      "ean": "5901000000263",
+      "shortDescription": "Biznesowy komputer stacjonarny z modułem TPM 2.0.",
+      "description": "Zaprojektowany do ciągłej pracy w środowisku korporacyjnym.",
+      "price": 3399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 19,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-do-firmy",
+      "manufacturerName": "HP",
+      "attributes": {
+        "Procesor": "Intel Core i5-13500",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/hp-prodesk-400-g9-sff.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo ThinkCentre M70s Gen 5",
+      "slug": "lenovo-thinkcentre-m70s-gen-5",
+      "sku": "SKU-027",
+      "ean": "5901000000270",
+      "shortDescription": "Komputer dla biznesu z pakietem zabezpieczeń ThinkShield.",
+      "description": "Wysoka wydajność wielowątkowa i obsługa do trzech monitorów jednocześnie.",
+      "price": 3899.00,
+      "vatRate": 23.00,
+      "stockQuantity": 14,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-do-firmy",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Procesor": "Intel Core i7-14700",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/lenovo-thinkcentre-m70s-gen-5.jpg"
+      ]
+    },
+    {
+      "name": "ASUS ExpertCenter D5 SFF",
+      "slug": "asus-expertcenter-d5-sff",
+      "sku": "SKU-028",
+      "ean": "5901000000287",
+      "shortDescription": "Kompaktowy komputer firmowy z możliwością beznarzędziowego serwisu.",
+      "description": "Energooszczędny zasilacz 80 PLUS Bronze oraz ciche chłodzenie.",
+      "price": 3199.00,
+      "vatRate": 23.00,
+      "stockQuantity": 17,
+      "status": "ACTIVE",
+      "categorySlug": "komputery-do-firmy",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Procesor": "Intel Core i5-13400",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "System operacyjny": "Windows 11 Pro"
+      },
+      "images": [
+        "/images/products/asus-expertcenter-d5-sff.jpg"
+      ]
+    },
+    {
+      "name": "Apple iPad Pro 13 M4 256GB Wi-Fi",
+      "slug": "apple-ipad-pro-13-m4-256gb",
+      "sku": "SKU-029",
+      "ean": "5901000000294",
+      "shortDescription": "Najcieńszy tablet Apple z ekranem Ultra Retina XDR i czipem M4.",
+      "description": "Profesjonalny tablet dla grafików, montażystów i twórców treści.",
+      "price": 6499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 10,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-apple-ipad",
+      "manufacturerName": "Apple",
+      "attributes": {
+        "Przekątna ekranu": "13.0",
+        "Pojemność dysku": "256",
+        "Kolor": "Gwiezdna czerń"
+      },
+      "images": [
+        "/images/products/apple-ipad-pro-13-m4-256gb.jpg"
+      ]
+    },
+    {
+      "name": "Apple iPad Pro 11 M4 256GB Wi-Fi",
+      "slug": "apple-ipad-pro-11-m4-256gb",
+      "sku": "SKU-030",
+      "ean": "5901000000300",
+      "shortDescription": "Kompaktowy iPad Pro 11 cali z podwójnym ekranem OLED.",
+      "description": "Niezwykła moc układu Apple M4 w lekkiej obudowie 11 cali.",
+      "price": 4999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 13,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-apple-ipad",
+      "manufacturerName": "Apple",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Pojemność dysku": "256",
+        "Kolor": "Srebrny"
+      },
+      "images": [
+        "/images/products/apple-ipad-pro-11-m4-256gb.webp"
+      ]
+    },
+    {
+      "name": "Apple iPad Air 11 M2 128GB Wi-Fi",
+      "slug": "apple-ipad-air-11-m2-128gb",
+      "sku": "SKU-031",
+      "ean": "5901000000317",
+      "shortDescription": "Wszechstronny iPad Air z procesorem Apple M2 i obsługą Apple Pencil Pro.",
+      "description": "Idealny balans między wydajnością a ceną do nauki, pracy i rozrywki.",
+      "price": 2999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 24,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-apple-ipad",
+      "manufacturerName": "Apple",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Pojemność dysku": "128",
+        "Kolor": "Niebieski"
+      },
+      "images": [
+        "/images/products/apple-ipad-air-11-m2-128gb.jpg"
+      ]
+    },
+    {
+      "name": "Apple iPad 10.9 (10. gen.) 64GB Wi-Fi",
+      "slug": "apple-ipad-10-9-64gb-wifi",
+      "sku": "SKU-032",
+      "ean": "5901000000324",
+      "shortDescription": "Klasyczny iPad 10,9 cala z ekranem Liquid Retina i złączem USB-C.",
+      "description": "Świetny tablet do codziennego przeglądania sieci, filmów i notatek.",
+      "price": 1799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 30,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-apple-ipad",
+      "manufacturerName": "Apple",
+      "attributes": {
+        "Przekątna ekranu": "10.9",
+        "Pojemność dysku": "64",
+        "Kolor": "Srebrny"
+      },
+      "images": [
+        "/images/products/apple-ipad-10-9-64gb-wifi.jpg"
+      ]
+    },
+    {
+      "name": "Samsung Galaxy Tab S9 11 8/128GB",
+      "slug": "samsung-galaxy-tab-s9-11-128gb",
+      "sku": "SKU-033",
+      "ean": "5901000000331",
+      "shortDescription": "Wodoodporny tablet IP68 z ekranem Dynamic AMOLED 2X i rysikiem S Pen.",
+      "description": "Flagowy tablet z systemem Android i trybem Samsung DeX.",
+      "price": 3499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 15,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-z-androidem",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Pamięć RAM": "8",
+        "Pojemność dysku": "128",
+        "Kolor": "Grafitowy"
+      },
+      "images": [
+        "/images/products/samsung-galaxy-tab-s9-11-128gb.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo Tab P12 8/128GB + Tab Pen Plus",
+      "slug": "lenovo-tab-p12-128gb",
+      "sku": "SKU-034",
+      "ean": "5901000000348",
+      "shortDescription": "Tablet z dużym ekranem 12,7 cala 3K i rysikiem w zestawie.",
+      "description": "Cztery głośniki JBL oraz duży wyświetlacz stworzony do nauki i multimediów.",
+      "price": 1599.00,
+      "vatRate": 23.00,
+      "stockQuantity": 22,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-z-androidem",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Przekątna ekranu": "12.7",
+        "Pamięć RAM": "8",
+        "Pojemność dysku": "128",
+        "Kolor": "Szary"
+      },
+      "images": [
+        "/images/products/lenovo-tab-p12-128gb.jpg"
+      ]
+    },
+    {
+      "name": "Huawei MatePad 11.5 PaperMatte 8/256GB",
+      "slug": "huawei-matepad-11-5-papermatte",
+      "sku": "SKU-035",
+      "ean": "5901000000355",
+      "shortDescription": "Tablet z matowym ekranem antyrefleksyjnym 120 Hz.",
+      "description": "Ekran imitujący fakturę papieru redukuje odblaski i zmęczenie wzroku podczas czytania.",
+      "price": 1499.00,
+      "vatRate": 23.00,
+      "stockQuantity": 18,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-z-androidem",
+      "manufacturerName": "Huawei",
+      "attributes": {
+        "Przekątna ekranu": "11.5",
+        "Pamięć RAM": "8",
+        "Pojemność dysku": "256",
+        "Kolor": "Szary"
+      },
+      "images": [
+        "/images/products/huawei-matepad-11-5-papermatte.jpg"
+      ]
+    },
+    {
+      "name": "Samsung Galaxy Tab A9+ 11 8/128GB",
+      "slug": "samsung-galaxy-tab-a9-plus-128gb",
+      "sku": "SKU-036",
+      "ean": "5901000000362",
+      "shortDescription": "Przystępny cenowo tablet multimedialny 11 cali 90 Hz.",
+      "description": "Metalowa obudowa, obsługa podzielonego ekranu i cztery głośniki Dolby Atmos.",
+      "price": 1099.00,
+      "vatRate": 23.00,
+      "stockQuantity": 32,
+      "status": "ACTIVE",
+      "categorySlug": "tablety-z-androidem",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Pamięć RAM": "8",
+        "Pojemność dysku": "128",
+        "Kolor": "Granatowy"
+      },
+      "images": [
+        "/images/products/samsung-galaxy-tab-a9-plus-128gb.jpg"
+      ]
+    },
+    {
+      "name": "Microsoft Surface Pro 11 OLED 16/512GB",
+      "slug": "microsoft-surface-pro-11-oled-512gb",
+      "sku": "SKU-037",
+      "ean": "5901000000379",
+      "shortDescription": "Tablet 2w1 z ekranem OLED 13 cali i procesorem Snapdragon X Elite.",
+      "description": "Pełny system Windows 11 i wydajność laptopa w formie ultramobilnego tabletu.",
+      "price": 6899.00,
+      "vatRate": 23.00,
+      "stockQuantity": 9,
+      "status": "ACTIVE",
+      "categorySlug": "microsoft-surface",
+      "manufacturerName": "Microsoft",
+      "attributes": {
+        "Procesor": "Qualcomm Snapdragon X Elite",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "512",
+        "Przekątna ekranu": "13.0"
+      },
+      "images": [
+        "/images/products/microsoft-surface-pro-11-oled-512gb.jpg"
+      ]
+    },
+    {
+      "name": "Microsoft Surface Pro 11 LCD 16/256GB",
+      "slug": "microsoft-surface-pro-11-lcd-256gb",
+      "sku": "SKU-038",
+      "ean": "5901000000386",
+      "shortDescription": "Urządzenie 2w1 z wbudowaną podstawką i wsparciem Copilot+.",
+      "description": "Wszechstronny tablet do pracy w podróży z możliwością podpięcia klawiatury Flex.",
+      "price": 5199.00,
+      "vatRate": 23.00,
+      "stockQuantity": 14,
+      "status": "ACTIVE",
+      "categorySlug": "microsoft-surface",
+      "manufacturerName": "Microsoft",
+      "attributes": {
+        "Procesor": "Qualcomm Snapdragon X Plus",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "256",
+        "Przekątna ekranu": "13.0"
+      },
+      "images": [
+        "/images/products/microsoft-surface-pro-11-lcd-256gb.jpg"
+      ]
+    },
+    {
+      "name": "Microsoft Surface Pro 10 for Business 16/256GB",
+      "slug": "microsoft-surface-pro-10-business",
+      "sku": "SKU-039",
+      "ean": "5901000000393",
+      "shortDescription": "Biznesowy tablet z procesorem Intel Core Ultra 5 i czytnikiem NFC.",
+      "description": "Antyrefleksyjny wyświetlacz PixelSense i pełna kompatybilność z aplikacjami x86.",
+      "price": 5899.00,
+      "vatRate": 23.00,
+      "stockQuantity": 8,
+      "status": "ACTIVE",
+      "categorySlug": "microsoft-surface",
+      "manufacturerName": "Microsoft",
+      "attributes": {
+        "Procesor": "Intel Core Ultra 5 135U",
+        "Pamięć RAM": "16",
+        "Pojemność dysku": "256",
+        "Przekątna ekranu": "13.0"
+      },
+      "images": [
+        "/images/products/microsoft-surface-pro-10-business.png"
+      ]
+    },
+    {
+      "name": "Microsoft Surface Go 4 8/128GB",
+      "slug": "microsoft-surface-go-4-128gb",
+      "sku": "SKU-040",
+      "ean": "5901000000409",
+      "shortDescription": "Kompaktowy tablet 10,5 cala z pełnym systemem Windows 11 Pro.",
+      "description": "Lekki tablet o wadze 521 g stworzony do pracy w terenie i edukacji.",
+      "price": 2799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 16,
+      "status": "ACTIVE",
+      "categorySlug": "microsoft-surface",
+      "manufacturerName": "Microsoft",
+      "attributes": {
+        "Procesor": "Intel Processor N200",
+        "Pamięć RAM": "8",
+        "Pojemność dysku": "128",
+        "Przekątna ekranu": "10.5"
+      },
+      "images": [
+        "/images/products/microsoft-surface-go-4-128gb.png"
+      ]
+    },
+    {
+      "name": "ASUS TUF Gaming VG27AQ3A",
+      "slug": "asus-tuf-gaming-vg27aq3a",
+      "sku": "SKU-041",
+      "ean": "5901000000416",
+      "shortDescription": "Monitor gamingowy 27 cali WQHD Fast IPS 180 Hz.",
+      "description": "Czas reakcji 1 ms GTG, obsługa G-Sync Compatible oraz FreeSync Premium.",
+      "price": 1099.00,
+      "vatRate": 23.00,
+      "stockQuantity": 20,
+      "status": "ACTIVE",
+      "categorySlug": "monitory",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Przekątna ekranu": "27.0",
+        "Rozdzielczość ekranu": "2560 x 1440 (WQHD)",
+        "Częstotliwość odświeżania": "180"
+      },
+      "images": [
+        "/images/products/asus-tuf-gaming-vg27aq3a.jpg"
+      ]
+    },
+    {
+      "name": "Samsung Odyssey G5 G55C 27",
+      "slug": "samsung-odyssey-g5-g55c-27",
+      "sku": "SKU-042",
+      "ean": "5901000000423",
+      "shortDescription": "Zakrzywiony monitor 27 cali 1000R WQHD 165 Hz.",
+      "description": "Głęboki kontrast matrycy VA oraz zakrzywienie dopasowane do pola widzenia.",
+      "price": 899.00,
+      "vatRate": 23.00,
+      "stockQuantity": 25,
+      "status": "ACTIVE",
+      "categorySlug": "monitory",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Przekątna ekranu": "27.0",
+        "Rozdzielczość ekranu": "2560 x 1440 (WQHD)",
+        "Częstotliwość odświeżania": "165"
+      },
+      "images": [
+        "/images/products/samsung-odyssey-g5-g55c-27.jpg"
+      ]
+    },
+    {
+      "name": "MSI PRO MP243X",
+      "slug": "msi-pro-mp243x",
+      "sku": "SKU-043",
+      "ean": "5901000000430",
+      "shortDescription": "Monitor biurowy 23,8 cala Full HD IPS 100 Hz z technologią EyesErgo.",
+      "description": "Wbudowane głośniki oraz filtr światła niebieskiego do wielogodzinnej pracy.",
+      "price": 449.00,
+      "vatRate": 23.00,
+      "stockQuantity": 40,
+      "status": "ACTIVE",
+      "categorySlug": "monitory",
+      "manufacturerName": "MSI",
+      "attributes": {
+        "Przekątna ekranu": "23.8",
+        "Rozdzielczość ekranu": "1920 x 1080 (Full HD)",
+        "Częstotliwość odświeżania": "100"
+      },
+      "images": [
+        "/images/products/msi-pro-mp243x.png"
+      ]
+    },
+    {
+      "name": "Acer Nitro XV272U V3",
+      "slug": "acer-nitro-xv272u-v3",
+      "sku": "SKU-044",
+      "ean": "5901000000447",
+      "shortDescription": "Monitor 27 cali IPS WQHD 180 Hz z certyfikatem DisplayHDR 400.",
+      "description": "Ergonomiczna podstawa z regulacją wysokości i pełne pokrycie przestrzeni DCI-P3.",
+      "price": 999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 17,
+      "status": "ACTIVE",
+      "categorySlug": "monitory",
+      "manufacturerName": "Acer",
+      "attributes": {
+        "Przekątna ekranu": "27.0",
+        "Rozdzielczość ekranu": "2560 x 1440 (WQHD)",
+        "Częstotliwość odświeżania": "180"
+      },
+      "images": [
+        "/images/products/acer-nitro-xv272u-v3.jpg"
+      ]
+    },
+    {
+      "name": "Logitech MX Master 3S",
+      "slug": "logitech-mx-master-3s",
+      "sku": "SKU-045",
+      "ean": "5901000000454",
+      "shortDescription": "Ergonomiczna mysz bezprzewodowa 8000 DPI z cichymi kliknięciami.",
+      "description": "Elektromagnetyczne kółko MagSpeed oraz możliwość pracy na 3 komputerach jednocześnie.",
+      "price": 449.00,
+      "vatRate": 23.00,
+      "stockQuantity": 35,
+      "status": "ACTIVE",
+      "categorySlug": "myszki",
+      "manufacturerName": "Logitech",
+      "attributes": {
+        "Łączność bezprzewodowa": "true",
+        "Interfejs": "Bluetooth / USB (Logi Bolt)",
+        "Kolor": "Grafitowy"
+      },
+      "images": [
+        "/images/products/logitech-mx-master-3s.jpg"
+      ]
+    },
+    {
+      "name": "HyperX Pulsefire Haste 2",
+      "slug": "hyperx-pulsefire-haste-2",
+      "sku": "SKU-046",
+      "ean": "5901000000461",
+      "shortDescription": "Ultralekka mysz przewodowa dla graczy o wadze 53 g.",
+      "description": "Precyzyjny sensor HyperX 26K i elastyczny przewód HyperFlex 2.",
+      "price": 229.00,
+      "vatRate": 23.00,
+      "stockQuantity": 28,
+      "status": "ACTIVE",
+      "categorySlug": "myszki",
+      "manufacturerName": "HyperX",
+      "attributes": {
+        "Łączność bezprzewodowa": "false",
+        "Interfejs": "USB",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/hyperx-pulsefire-haste-2.jpg"
+      ]
+    },
+    {
+      "name": "ASUS ROG Gladius III Wireless AimPoint",
+      "slug": "asus-rog-gladius-iii-wireless",
+      "sku": "SKU-047",
+      "ean": "5901000000478",
+      "shortDescription": "Bezprzewodowa mysz gamingowa 36000 DPI z wymiennymi przełącznikami.",
+      "description": "Trzy tryby łączności (2.4 GHz, Bluetooth, USB-C) oraz niska waga 79 g.",
+      "price": 399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 15,
+      "status": "ACTIVE",
+      "categorySlug": "myszki",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Łączność bezprzewodowa": "true",
+        "Interfejs": "2.4 GHz / Bluetooth / USB-C",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/asus-rog-gladius-iii-wireless.png"
+      ]
+    },
+    {
+      "name": "Corsair Katar Pro XT",
+      "slug": "corsair-katar-pro-xt",
+      "sku": "SKU-048",
+      "ean": "5901000000485",
+      "shortDescription": "Symetryczna mysz przewodowa 18000 DPI do chwytu claw i fingertip.",
+      "description": "Lekka konstrukcja 73 g z 6 programowalnymi przyciskami w iCUE.",
+      "price": 139.00,
+      "vatRate": 23.00,
+      "stockQuantity": 42,
+      "status": "ACTIVE",
+      "categorySlug": "myszki",
+      "manufacturerName": "Corsair",
+      "attributes": {
+        "Łączność bezprzewodowa": "false",
+        "Interfejs": "USB",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/corsair-katar-pro-xt.webp"
+      ]
+    },
+    {
+      "name": "Logitech MX Keys S",
+      "slug": "logitech-mx-keys-s",
+      "sku": "SKU-049",
+      "ean": "5901000000492",
+      "shortDescription": "Niskoprofilowa klawiatura bezprzewodowa z inteligentnym podświetleniem.",
+      "description": "Wklęsłe klawisze dopasowane do opuszków palców i ładowanie przez USB-C.",
+      "price": 479.00,
+      "vatRate": 23.00,
+      "stockQuantity": 26,
+      "status": "ACTIVE",
+      "categorySlug": "klawiatury",
+      "manufacturerName": "Logitech",
+      "attributes": {
+        "Łączność bezprzewodowa": "true",
+        "Interfejs": "Bluetooth / USB (Logi Bolt)",
+        "Kolor": "Grafitowy"
+      },
+      "images": [
+        "/images/products/logitech-mx-keys-s.png"
+      ]
+    },
+    {
+      "name": "HyperX Alloy Origins Core TKL",
+      "slug": "hyperx-alloy-origins-core-tkl",
+      "sku": "SKU-050",
+      "ean": "5901000000508",
+      "shortDescription": "Mechaniczna klawiatura TKL z aluminiową obudową i przełącznikami HyperX Red.",
+      "description": "Kompaktowy format bez bloku numerycznego daje więcej miejsca na ruch myszą.",
+      "price": 389.00,
+      "vatRate": 23.00,
+      "stockQuantity": 19,
+      "status": "ACTIVE",
+      "categorySlug": "klawiatury",
+      "manufacturerName": "HyperX",
+      "attributes": {
+        "Łączność bezprzewodowa": "false",
+        "Interfejs": "USB-C",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/hyperx-alloy-origins-core-tkl.jpg"
+      ]
+    },
+    {
+      "name": "Corsair K70 CORE RGB",
+      "slug": "corsair-k70-core-rgb",
+      "sku": "SKU-051",
+      "ean": "5901000000515",
+      "shortDescription": "Pełnowymiarowa klawiatura mechaniczna z fabrycznie smarowanymi przełącznikami MLX Red.",
+      "description": "Dwie warstwy wygłuszające oraz wielofunkcyjne pokrętło multimedialne.",
+      "price": 429.00,
+      "vatRate": 23.00,
+      "stockQuantity": 16,
+      "status": "ACTIVE",
+      "categorySlug": "klawiatury",
+      "manufacturerName": "Corsair",
+      "attributes": {
+        "Łączność bezprzewodowa": "false",
+        "Interfejs": "USB",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/corsair-k70-core-rgb.jpg"
+      ]
+    },
+    {
+      "name": "ASUS ROG Falchion RX Low Profile",
+      "slug": "asus-rog-falchion-rx-low-profile",
+      "sku": "SKU-052",
+      "ean": "5901000000522",
+      "shortDescription": "Bezprzewodowa klawiatura mechaniczna 65% z niskoprofilowymi przełącznikami optycznymi.",
+      "description": "Dotykowy panel sterowania, etui ochronne w zestawie i łączność tri-mode.",
+      "price": 699.00,
+      "vatRate": 23.00,
+      "stockQuantity": 11,
+      "status": "ACTIVE",
+      "categorySlug": "klawiatury",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Łączność bezprzewodowa": "true",
+        "Interfejs": "2.4 GHz / Bluetooth / USB-C",
+        "Kolor": "Biały"
+      },
+      "images": [
+        "/images/products/asus-rog-falchion-rx-low-profile.jpg"
+      ]
+    },
+    {
+      "name": "Samsung 990 PRO 1TB M.2 PCIe 4.0",
+      "slug": "samsung-990-pro-1tb-nvme",
+      "sku": "SKU-053",
+      "ean": "5901000000539",
+      "shortDescription": "Ultraszybki dysk SSD M.2 NVMe o prędkości odczytu do 7450 MB/s.",
+      "description": "Flagowy nośnik do stacji roboczych, konsol PS5 oraz komputerów gamingowych.",
+      "price": 449.00,
+      "vatRate": 23.00,
+      "stockQuantity": 38,
+      "status": "ACTIVE",
+      "categorySlug": "dyski",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Pojemność dysku": "1000",
+        "Interfejs": "M.2 PCIe 4.0 NVMe",
+        "Gwarancja": "60"
+      },
+      "images": [
+        "/images/products/samsung-990-pro-1tb-nvme.webp"
+      ]
+    },
+    {
+      "name": "Kingston KC3000 2TB M.2 PCIe 4.0",
+      "slug": "kingston-kc3000-2tb-nvme",
+      "sku": "SKU-054",
+      "ean": "5901000000546",
+      "shortDescription": "Wydajny dysk SSD 2 TB z grafenowym radiatorem rozpraszającym ciepło.",
+      "description": "Odczyt i zapis na poziomie 7000 MB/s oraz wysoka trwałość TBW.",
+      "price": 629.00,
+      "vatRate": 23.00,
+      "stockQuantity": 24,
+      "status": "ACTIVE",
+      "categorySlug": "dyski",
+      "manufacturerName": "Kingston",
+      "attributes": {
+        "Pojemność dysku": "2000",
+        "Interfejs": "M.2 PCIe 4.0 NVMe",
+        "Gwarancja": "60"
+      },
+      "images": [
+        "/images/products/kingston-kc3000-2tb-nvme.webp"
+      ]
+    },
+    {
+      "name": "WD Black SN850X 1TB M.2 PCIe 4.0",
+      "slug": "wd-black-sn850x-1tb-nvme",
+      "sku": "SKU-055",
+      "ean": "5901000000553",
+      "shortDescription": "Dysk SSD stworzony dla graczy z trybem Game Mode 2.0.",
+      "description": "Minimalizuje czasy ładowania poziomów i eliminuje przycięcia w grach.",
+      "price": 419.00,
+      "vatRate": 23.00,
+      "stockQuantity": 31,
+      "status": "ACTIVE",
+      "categorySlug": "dyski",
+      "manufacturerName": "WD",
+      "attributes": {
+        "Pojemność dysku": "1000",
+        "Interfejs": "M.2 PCIe 4.0 NVMe",
+        "Gwarancja": "60"
+      },
+      "images": [
+        "/images/products/wd-black-sn850x-1tb-nvme.png"
+      ]
+    },
+    {
+      "name": "GOODRAM CX400 Gen.2 512GB SATA III",
+      "slug": "goodram-cx400-512gb-sata",
+      "sku": "SKU-056",
+      "ean": "5901000000560",
+      "shortDescription": "Niezawodny dysk SSD 2,5 cala SATA III do starszych laptopów i PC.",
+      "description": "Pamięci 3D NAND Flash gwarantują płynne przyspieszenie pracy systemu.",
+      "price": 159.00,
+      "vatRate": 23.00,
+      "stockQuantity": 50,
+      "status": "ACTIVE",
+      "categorySlug": "dyski",
+      "manufacturerName": "GOODRAM",
+      "attributes": {
+        "Pojemność dysku": "512",
+        "Interfejs": "SATA III",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/goodram-cx400-512gb-sata.webp"
+      ]
+    },
+    {
+      "name": "ASUS Dual GeForce RTX 4060 EVO OC 8GB",
+      "slug": "asus-dual-rtx-4060-evo-oc-8gb",
+      "sku": "SKU-057",
+      "ean": "5901000000577",
+      "shortDescription": "Karta graficzna z dwoma wentylatorami Axial-tech i obsługą DLSS 3.",
+      "description": "Kompaktowa konstrukcja 2,5-slotowa pasująca do większości obudów PC.",
+      "price": 1399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 22,
+      "status": "ACTIVE",
+      "categorySlug": "karty-graficzne",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Pamięć RAM": "8",
+        "Interfejs": "PCIe 4.0 x16",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/asus-dual-rtx-4060-evo-oc-8gb.jpg"
+      ]
+    },
+    {
+      "name": "Gigabyte GeForce RTX 4070 SUPER Windforce OC 12GB",
+      "slug": "gigabyte-rtx-4070-super-windforce-12gb",
+      "sku": "SKU-058",
+      "ean": "5901000000584",
+      "shortDescription": "Wydajna karta graficzna 12 GB GDDR6X z chłodzeniem Windforce 3X.",
+      "description": "Idealna do rozgrywki w 1440p oraz akceleracji renderingu 3D.",
+      "price": 2799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 13,
+      "status": "ACTIVE",
+      "categorySlug": "karty-graficzne",
+      "manufacturerName": "Gigabyte",
+      "attributes": {
+        "Pamięć RAM": "12",
+        "Interfejs": "PCIe 4.0 x16",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/gigabyte-rtx-4070-super-windforce-12gb.jpg"
+      ]
+    },
+    {
+      "name": "MSI GeForce RTX 4060 Ti Ventus 2X Black 8GB",
+      "slug": "msi-rtx-4060-ti-ventus-2x-8gb",
+      "sku": "SKU-059",
+      "ean": "5901000000591",
+      "shortDescription": "Karta graficzna z wentylatorami TORX Fan 4.0 i wzmocnionym backplatem.",
+      "description": "Cicha praca pod obciążeniem oraz wysoka efektywność energetyczna architektury Ada Lovelace.",
+      "price": 1799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 18,
+      "status": "ACTIVE",
+      "categorySlug": "karty-graficzne",
+      "manufacturerName": "MSI",
+      "attributes": {
+        "Pamięć RAM": "8",
+        "Interfejs": "PCIe 4.0 x16",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/msi-rtx-4060-ti-ventus-2x-8gb.jpg"
+      ]
+    },
+    {
+      "name": "Gigabyte Radeon RX 7800 XT Gaming OC 16GB",
+      "slug": "gigabyte-radeon-rx-7800-xt-16gb",
+      "sku": "SKU-060",
+      "ean": "5901000000607",
+      "shortDescription": "Karta graficzna AMD Radeon z 16 GB pamięci GDDR6 i szyną 256-bit.",
+      "description": "Duży zapas pamięci VRAM zapewnia długowieczność w najnowszych grach.",
+      "price": 2299.00,
+      "vatRate": 23.00,
+      "stockQuantity": 14,
+      "status": "ACTIVE",
+      "categorySlug": "karty-graficzne",
+      "manufacturerName": "Gigabyte",
+      "attributes": {
+        "Pamięć RAM": "16",
+        "Interfejs": "PCIe 4.0 x16",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/gigabyte-radeon-rx-7800-xt-16gb.jpg"
+      ]
+    },
+    {
+      "name": "Kingston FURY Beast 32GB (2x16GB) 6000MHz CL30 DDR5",
+      "slug": "kingston-fury-beast-32gb-ddr5-6000",
+      "sku": "SKU-061",
+      "ean": "5901000000614",
+      "shortDescription": "Zestaw pamięci DDR5 z profilami AMD EXPO oraz Intel XMP 3.0.",
+      "description": "Niskoprofilowy radiator zapewnia kompatybilność z dużymi chłodzeniami powietrznymi CPU.",
+      "price": 479.00,
+      "vatRate": 23.00,
+      "stockQuantity": 34,
+      "status": "ACTIVE",
+      "categorySlug": "pamieci-ram",
+      "manufacturerName": "Kingston",
+      "attributes": {
+        "Pamięć RAM": "32",
+        "Interfejs": "DDR5",
+        "Gwarancja": "99"
+      },
+      "images": [
+        "/images/products/kingston-fury-beast-32gb-ddr5-6000.jpg"
+      ]
+    },
+    {
+      "name": "Corsair Vengeance RGB 32GB (2x16GB) 6000MHz DDR5",
+      "slug": "corsair-vengeance-rgb-32gb-ddr5",
+      "sku": "SKU-062",
+      "ean": "5901000000621",
+      "shortDescription": "Pamięć RAM DDR5 z 10-strefowym podświetleniem RGB sterowanym w iCUE.",
+      "description": "Wbudowana regulacja napięcia ułatwia stabilne przetaktowywanie.",
+      "price": 529.00,
+      "vatRate": 23.00,
+      "stockQuantity": 25,
+      "status": "ACTIVE",
+      "categorySlug": "pamieci-ram",
+      "manufacturerName": "Corsair",
+      "attributes": {
+        "Pamięć RAM": "32",
+        "Interfejs": "DDR5",
+        "Gwarancja": "99"
+      },
+      "images": [
+        "/images/products/corsair-vengeance-rgb-32gb-ddr5.jpg"
+      ]
+    },
+    {
+      "name": "GOODRAM IRDM X 16GB (2x8GB) 3200MHz CL16 DDR4",
+      "slug": "goodram-irdm-x-16gb-ddr4-3200",
+      "sku": "SKU-063",
+      "ean": "5901000000638",
+      "shortDescription": "Polskie pamięci DDR4 z aluminiowym radiatorem.",
+      "description": "Sprawdzony wybór do modernizacji platform AM4 oraz LGA 1700 DDR4.",
+      "price": 169.00,
+      "vatRate": 23.00,
+      "stockQuantity": 45,
+      "status": "ACTIVE",
+      "categorySlug": "pamieci-ram",
+      "manufacturerName": "GOODRAM",
+      "attributes": {
+        "Pamięć RAM": "16",
+        "Interfejs": "DDR4",
+        "Gwarancja": "99"
+      },
+      "images": [
+        "/images/products/goodram-irdm-x-16gb-ddr4-3200.jpg"
+      ]
+    },
+    {
+      "name": "Kingston FURY Renegade 64GB (2x32GB) 6400MHz DDR5",
+      "slug": "kingston-fury-renegade-64gb-ddr5",
+      "sku": "SKU-064",
+      "ean": "5901000000645",
+      "shortDescription": "Zestaw 64 GB DDR5 do stacji roboczych i profesjonalnej edycji wideo.",
+      "description": "Wysokie taktowanie i selekcjonowane kości pamięci dla entuzjastów.",
+      "price": 999.00,
+      "vatRate": 23.00,
+      "stockQuantity": 12,
+      "status": "ACTIVE",
+      "categorySlug": "pamieci-ram",
+      "manufacturerName": "Kingston",
+      "attributes": {
+        "Pamięć RAM": "64",
+        "Interfejs": "DDR5",
+        "Gwarancja": "99"
+      },
+      "images": [
+        "/images/products/kingston-fury-renegade-64gb-ddr5.jpg"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7800X3D",
+      "slug": "amd-ryzen-7-7800x3d",
+      "sku": "SKU-065",
+      "ean": "5901000000652",
+      "shortDescription": "8-rdzeniowy procesor dla graczy z technologią AMD 3D V-Cache.",
+      "description": "96 MB pamięci podręcznej L3 gwarantuje czołową wydajność w grach.",
+      "price": 1699.00,
+      "vatRate": 23.00,
+      "stockQuantity": 20,
+      "status": "ACTIVE",
+      "categorySlug": "procesory",
+      "manufacturerName": "AMD",
+      "attributes": {
+        "Interfejs": "Socket AM5",
+        "Moc": "120",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/amd-ryzen-7-7800x3d.jpg"
+      ]
+    },
+    {
+      "name": "Intel Core i5-14600K",
+      "slug": "intel-core-i5-14600k",
+      "sku": "SKU-066",
+      "ean": "5901000000669",
+      "shortDescription": "14-rdzeniowy procesor (6 P-core + 8 E-core) z odblokowanym mnożnikiem.",
+      "description": "Uniwersalny procesor do gier i pracy kreatywnej ze zintegrowaną grafiką UHD 770.",
+      "price": 1249.00,
+      "vatRate": 23.00,
+      "stockQuantity": 27,
+      "status": "ACTIVE",
+      "categorySlug": "procesory",
+      "manufacturerName": "Intel",
+      "attributes": {
+        "Interfejs": "Socket 1700",
+        "Moc": "125",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/intel-core-i5-14600k.jpg"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7600",
+      "slug": "amd-ryzen-5-7600",
+      "sku": "SKU-067",
+      "ean": "5901000000676",
+      "shortDescription": "Energooszczędny 6-rdzeniowy procesor AM5 z chłodzeniem Wraith Stealth.",
+      "description": "Niski pobór mocy 65 W i doskonała wydajność w średnim segmencie cenowym.",
+      "price": 849.00,
+      "vatRate": 23.00,
+      "stockQuantity": 33,
+      "status": "ACTIVE",
+      "categorySlug": "procesory",
+      "manufacturerName": "AMD",
+      "attributes": {
+        "Interfejs": "Socket AM5",
+        "Moc": "65",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/amd-ryzen-5-7600.jpg"
+      ]
+    },
+    {
+      "name": "Intel Core i7-14700K",
+      "slug": "intel-core-i7-14700k",
+      "sku": "SKU-068",
+      "ean": "5901000000683",
+      "shortDescription": "20-rdzeniowy procesor z taktowaniem Boost do 5,6 GHz.",
+      "description": "Potężna moc obliczeniowa do renderingu, kompilacji kodu i streamingu.",
+      "price": 1799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 15,
+      "status": "ACTIVE",
+      "categorySlug": "procesory",
+      "manufacturerName": "Intel",
+      "attributes": {
+        "Interfejs": "Socket 1700",
+        "Moc": "125",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/intel-core-i7-14700k.png"
+      ]
+    },
+    {
+      "name": "MSI B650 GAMING PLUS WIFI",
+      "slug": "msi-b650-gaming-plus-wifi",
+      "sku": "SKU-069",
+      "ean": "5901000000690",
+      "shortDescription": "Płyta główna ATX pod procesory AMD Ryzen z Wi-Fi 6E i LAN 2.5G.",
+      "description": "Rozbudowana sekcja zasilania 12+2+1 oraz dwa złącza M.2 PCIe 4.0.",
+      "price": 729.00,
+      "vatRate": 23.00,
+      "stockQuantity": 23,
+      "status": "ACTIVE",
+      "categorySlug": "plyty-glowne",
+      "manufacturerName": "MSI",
+      "attributes": {
+        "Interfejs": "Socket AM5",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/msi-b650-gaming-plus-wifi.jpg"
+      ]
+    },
+    {
+      "name": "ASUS TUF GAMING B760-PLUS WIFI",
+      "slug": "asus-tuf-gaming-b760-plus-wifi",
+      "sku": "SKU-070",
+      "ean": "5901000000706",
+      "shortDescription": "Wytrzymała płyta główna ATX pod procesory Intel Core 12., 13. i 14. gen.",
+      "description": "Komponenty klasy militarnej TUF, obsługa DDR5 i złącze PCIe 5.0 x16.",
+      "price": 799.00,
+      "vatRate": 23.00,
+      "stockQuantity": 19,
+      "status": "ACTIVE",
+      "categorySlug": "plyty-glowne",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Interfejs": "Socket 1700",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/asus-tuf-gaming-b760-plus-wifi.jpg"
+      ]
+    },
+    {
+      "name": "Gigabyte B650 EAGLE AX",
+      "slug": "gigabyte-b650-eagle-ax",
+      "sku": "SKU-071",
+      "ean": "5901000000713",
+      "shortDescription": "Płyta główna AM5 z trzema slotami M.2 i wbudowaną kartą Wi-Fi 6E.",
+      "description": "Przycisk Q-Flash Plus umożliwia aktualizację BIOS bez zamontowanego CPU.",
+      "price": 649.00,
+      "vatRate": 23.00,
+      "stockQuantity": 28,
+      "status": "ACTIVE",
+      "categorySlug": "plyty-glowne",
+      "manufacturerName": "Gigabyte",
+      "attributes": {
+        "Interfejs": "Socket AM5",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/gigabyte-b650-eagle-ax.jpg"
+      ]
+    },
+    {
+      "name": "ASUS PRIME H610M-K D4",
+      "slug": "asus-prime-h610m-k-d4",
+      "sku": "SKU-072",
+      "ean": "5901000000720",
+      "shortDescription": "Kompaktowa płyta microATX dla zestawów biurowych i budżetowych.",
+      "description": "Obsługa pamięci DDR4 oraz złącze M.2 PCIe 3.0.",
+      "price": 329.00,
+      "vatRate": 23.00,
+      "stockQuantity": 35,
+      "status": "ACTIVE",
+      "categorySlug": "plyty-glowne",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Interfejs": "Socket 1700",
+        "Gwarancja": "36"
+      },
+      "images": [
+        "/images/products/asus-prime-h610m-k-d4.jpg"
+      ]
+    },
+    {
+      "name": "TP-Link Archer TX20U Plus Wi-Fi 6",
+      "slug": "tp-link-archer-tx20u-plus",
+      "sku": "SKU-073",
+      "ean": "5901000000737",
+      "shortDescription": "Dwupasmowa karta sieciowa Wi-Fi 6 AX1800 z dwiema antenami o wysokim zysku.",
+      "description": "Stabilne połączenie bezprzewodowe dzięki przewodowi USB 3.0 o długości 1 m.",
+      "price": 129.00,
+      "vatRate": 23.00,
+      "stockQuantity": 40,
+      "status": "ACTIVE",
+      "categorySlug": "karty-sieciowe-usb",
+      "manufacturerName": "TP-Link",
+      "attributes": {
+        "Interfejs": "USB 3.0",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/tp-link-archer-tx20u-plus.jpg"
+      ]
+    },
+    {
+      "name": "ASUS USB-AX56 Wi-Fi 6",
+      "slug": "asus-usb-ax56-wifi-6",
+      "sku": "SKU-074",
+      "ean": "5901000000744",
+      "shortDescription": "Karta sieciowa USB Wi-Fi 6 AX1800 z podstawką biurkową i szyfrowaniem WPA3.",
+      "description": "Składane anteny zewnętrzne poprawiają zasięg w całym mieszkaniu.",
+      "price": 199.00,
+      "vatRate": 23.00,
+      "stockQuantity": 22,
+      "status": "ACTIVE",
+      "categorySlug": "karty-sieciowe-usb",
+      "manufacturerName": "ASUS",
+      "attributes": {
+        "Interfejs": "USB 3.2 Gen 1",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/asus-usb-ax56-wifi-6.jpg"
+      ]
+    },
+    {
+      "name": "TP-Link UE300 Adapter USB 3.0 na RJ-45 Gigabit",
+      "slug": "tp-link-ue300-usb-rj45",
+      "sku": "SKU-075",
+      "ean": "5901000000751",
+      "shortDescription": "Kompaktowa karta sieciowa przewodowa 1000 Mb/s dla ultrabooków.",
+      "description": "Składana konstrukcja typu Plug \u0026 Play bez konieczności instalacji sterowników.",
+      "price": 59.00,
+      "vatRate": 23.00,
+      "stockQuantity": 60,
+      "status": "ACTIVE",
+      "categorySlug": "karty-sieciowe-usb",
+      "manufacturerName": "TP-Link",
+      "attributes": {
+        "Interfejs": "USB 3.0",
+        "Kolor": "Biały"
+      },
+      "images": [
+        "/images/products/tp-link-ue300-usb-rj45.webp"
+      ]
+    },
+    {
+      "name": "Qoltec Adapter USB-C na Gigabit Ethernet RJ45",
+      "slug": "qoltec-adapter-usb-c-rj45",
+      "sku": "SKU-076",
+      "ean": "5901000000768",
+      "shortDescription": "Aluminiowa karta sieciowa USB-C do laptopów i MacBooków.",
+      "description": "Zapewnia stabilny transfer przewodowy do 1 Gb/s bez opóźnień.",
+      "price": 49.00,
+      "vatRate": 23.00,
+      "stockQuantity": 45,
+      "status": "ACTIVE",
+      "categorySlug": "karty-sieciowe-usb",
+      "manufacturerName": "Qoltec",
+      "attributes": {
+        "Interfejs": "USB-C",
+        "Kolor": "Szary"
+      },
+      "images": [
+        "/images/products/qoltec-adapter-usb-c-rj45.jpg"
+      ]
+    },
+    {
+      "name": "Green Cell PRO 65W USB-C Power Delivery",
+      "slug": "green-cell-pro-65w-usb-c",
+      "sku": "SKU-077",
+      "ean": "5901000000775",
+      "shortDescription": "Uniwersalny zasilacz USB-C PD 65 W do laptopów Lenovo, Dell, HP i Apple.",
+      "description": "Komplet zabezpieczeń przeciwprzepięciowych oraz przewód sieciowy w zestawie.",
+      "price": 119.00,
+      "vatRate": 23.00,
+      "stockQuantity": 38,
+      "status": "ACTIVE",
+      "categorySlug": "adaptery-zasilania",
+      "manufacturerName": "Green Cell",
+      "attributes": {
+        "Moc": "65",
+        "Interfejs": "USB-C"
+      },
+      "images": [
+        "/images/products/green-cell-pro-65w-usb-c.jpg"
+      ]
+    },
+    {
+      "name": "Qoltec Zasilacz sieciowy 90W Slim 19V",
+      "slug": "qoltec-zasilacz-90w-slim",
+      "sku": "SKU-078",
+      "ean": "5901000000782",
+      "shortDescription": "Smukły zasilacz do laptopów z wtykiem 5.5 x 2.5 mm.",
+      "description": "Wysoka sprawność energetyczna i znikoma emisja ciepła.",
+      "price": 89.00,
+      "vatRate": 23.00,
+      "stockQuantity": 30,
+      "status": "ACTIVE",
+      "categorySlug": "adaptery-zasilania",
+      "manufacturerName": "Qoltec",
+      "attributes": {
+        "Moc": "90",
+        "Interfejs": "Wtyk 5.5 x 2.5 mm"
+      },
+      "images": [
+        "/images/products/qoltec-zasilacz-90w-slim.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo 65W Standard AC Adapter USB-C",
+      "slug": "lenovo-65w-ac-adapter-usb-c",
+      "sku": "SKU-079",
+      "ean": "5901000000799",
+      "shortDescription": "Oryginalny zasilacz Lenovo ThinkPad i Yoga 65 W.",
+      "description": "Obsługa technologii Rapid Charge dla kompatybilnych notebooków.",
+      "price": 169.00,
+      "vatRate": 23.00,
+      "stockQuantity": 25,
+      "status": "ACTIVE",
+      "categorySlug": "adaptery-zasilania",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Moc": "65",
+        "Interfejs": "USB-C"
+      },
+      "images": [
+        "/images/products/lenovo-65w-ac-adapter-usb-c.jpg"
+      ]
+    },
+    {
+      "name": "Dell 130W USB-C Power Adapter",
+      "slug": "dell-130w-usb-c-power-adapter",
+      "sku": "SKU-080",
+      "ean": "5901000000805",
+      "shortDescription": "Oryginalny zasilacz Dell 130 W do serii XPS i Precision.",
+      "description": "Pełna moc ładowania dla wydajnych laptopów biznesowych.",
+      "price": 249.00,
+      "vatRate": 23.00,
+      "stockQuantity": 16,
+      "status": "ACTIVE",
+      "categorySlug": "adaptery-zasilania",
+      "manufacturerName": "Dell",
+      "attributes": {
+        "Moc": "130",
+        "Interfejs": "USB-C"
+      },
+      "images": [
+        "/images/products/dell-130w-usb-c-power-adapter.jpg"
+      ]
+    },
+    {
+      "name": "Green Cell Bateria L17L3P51 do Lenovo ThinkPad T480",
+      "slug": "green-cell-bateria-lenovo-t480",
+      "sku": "SKU-081",
+      "ean": "5901000000812",
+      "shortDescription": "Akumulator litowo-polimerowy 4400 mAh do laptopów Lenovo ThinkPad.",
+      "description": "Markowe ogniwa Green Cell zapewniają do 1000 cykli ładowania.",
+      "price": 179.00,
+      "vatRate": 23.00,
+      "stockQuantity": 20,
+      "status": "ACTIVE",
+      "categorySlug": "baterie-do-laptopow",
+      "manufacturerName": "Green Cell",
+      "attributes": {
+        "Pojemność baterii": "4400",
+        "Gwarancja": "12"
+      },
+      "images": [
+        "/images/products/green-cell-bateria-lenovo-t480.jpg"
+      ]
+    },
+    {
+      "name": "Qoltec Bateria do HP ProBook 450 G6 3900mAh",
+      "slug": "qoltec-bateria-hp-probook-450",
+      "sku": "SKU-082",
+      "ean": "5901000000829",
+      "shortDescription": "Akumulator zamienny 11.4 V 3900 mAh dla serii HP ProBook.",
+      "description": "Zabezpieczenie przed głębokim rozładowaniem i przegrzaniem.",
+      "price": 149.00,
+      "vatRate": 23.00,
+      "stockQuantity": 18,
+      "status": "ACTIVE",
+      "categorySlug": "baterie-do-laptopow",
+      "manufacturerName": "Qoltec",
+      "attributes": {
+        "Pojemność baterii": "3900",
+        "Gwarancja": "12"
+      },
+      "images": [
+        "/images/products/qoltec-bateria-hp-probook-450.jpg"
+      ]
+    },
+    {
+      "name": "Green Cell PRO Bateria do Dell Latitude 5490 5600mAh",
+      "slug": "green-cell-pro-bateria-dell-5490",
+      "sku": "SKU-083",
+      "ean": "5901000000836",
+      "shortDescription": "Wzmocniona bateria serii PRO o pojemności 5600 mAh.",
+      "description": "Zwiększony czas pracy bez podłączenia do gniazdka sieciowego.",
+      "price": 219.00,
+      "vatRate": 23.00,
+      "stockQuantity": 14,
+      "status": "ACTIVE",
+      "categorySlug": "baterie-do-laptopow",
+      "manufacturerName": "Green Cell",
+      "attributes": {
+        "Pojemność baterii": "5600",
+        "Gwarancja": "12"
+      },
+      "images": [
+        "/images/products/green-cell-pro-bateria-dell-5490.jpg"
+      ]
+    },
+    {
+      "name": "Qoltec Bateria do ASUS VivoBook 15 3600mAh",
+      "slug": "qoltec-bateria-asus-vivobook-15",
+      "sku": "SKU-084",
+      "ean": "5901000000843",
+      "shortDescription": "Wewnętrzny akumulator do popularnych modeli ASUS VivoBook.",
+      "description": "Precyzyjne dopasowanie do obudowy i pełna elektronika sterująca.",
+      "price": 139.00,
+      "vatRate": 23.00,
+      "stockQuantity": 22,
+      "status": "ACTIVE",
+      "categorySlug": "baterie-do-laptopow",
+      "manufacturerName": "Qoltec",
+      "attributes": {
+        "Pojemność baterii": "3600",
+        "Gwarancja": "12"
+      },
+      "images": [
+        "/images/products/qoltec-bateria-asus-vivobook-15.jpg"
+      ]
+    },
+    {
+      "name": "Targus Pulse 14 Neoprene Sleeve",
+      "slug": "targus-pulse-14-neoprene-sleeve",
+      "sku": "SKU-085",
+      "ean": "5901000000850",
+      "shortDescription": "Neoprenowe etui na laptopa 14 cali z miękką wyściółką.",
+      "description": "Chroni obudowę przed zarysowaniami w plecaku lub torbie.",
+      "price": 79.00,
+      "vatRate": 23.00,
+      "stockQuantity": 35,
+      "status": "ACTIVE",
+      "categorySlug": "etui-na-laptopa",
+      "manufacturerName": "Targus",
+      "attributes": {
+        "Przekątna ekranu": "14.0",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/targus-pulse-14-neoprene-sleeve.jpg"
+      ]
+    },
+    {
+      "name": "Lenovo Urban Sleeve Case 15.6",
+      "slug": "lenovo-urban-sleeve-case-15-6",
+      "sku": "SKU-086",
+      "ean": "5901000000867",
+      "shortDescription": "Wodoodporny pokrowiec na notebooka 15,6 cala z kieszenią na akcesoria.",
+      "description": "Wzmocnione narożniki amortyzujące wstrząsy podczas transportu.",
+      "price": 99.00,
+      "vatRate": 23.00,
+      "stockQuantity": 28,
+      "status": "ACTIVE",
+      "categorySlug": "etui-na-laptopa",
+      "manufacturerName": "Lenovo",
+      "attributes": {
+        "Przekątna ekranu": "15.6",
+        "Kolor": "Szary"
+      },
+      "images": [
+        "/images/products/lenovo-urban-sleeve-case-15-6.png"
+      ]
+    },
+    {
+      "name": "HP Reversible Protective 15.6 Sleeve",
+      "slug": "hp-reversible-protective-15-6-sleeve",
+      "sku": "SKU-087",
+      "ean": "5901000000874",
+      "shortDescription": "Dwustronne etui ochronne na laptopa 15,6 cala bez zamka błyskawicznego.",
+      "description": "Elastyczny materiał zabezpiecza krawędzie urządzenia przed porysowaniem.",
+      "price": 69.00,
+      "vatRate": 23.00,
+      "stockQuantity": 30,
+      "status": "ACTIVE",
+      "categorySlug": "etui-na-laptopa",
+      "manufacturerName": "HP",
+      "attributes": {
+        "Przekątna ekranu": "15.6",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/hp-reversible-protective-15-6-sleeve.jpg"
+      ]
+    },
+    {
+      "name": "Targus Strata 13-14 Slim Sleeve",
+      "slug": "targus-strata-13-14-slim-sleeve",
+      "sku": "SKU-088",
+      "ean": "5901000000881",
+      "shortDescription": "Smukły pokrowiec na ultrabooki 13,3 oraz 14 cali.",
+      "description": "Przednia kieszeń zapinana na zamek mieści zasilacz i myszkę.",
+      "price": 89.00,
+      "vatRate": 23.00,
+      "stockQuantity": 24,
+      "status": "ACTIVE",
+      "categorySlug": "etui-na-laptopa",
+      "manufacturerName": "Targus",
+      "attributes": {
+        "Przekątna ekranu": "14.0",
+        "Kolor": "Granatowy"
+      },
+      "images": [
+        "/images/products/targus-strata-13-14-slim-sleeve.jpg"
+      ]
+    },
+    {
+      "name": "Seagate Expansion Portable 2TB USB 3.0",
+      "slug": "seagate-expansion-portable-2tb",
+      "sku": "SKU-089",
+      "ean": "5901000000898",
+      "shortDescription": "Przenośny dysk twardy 2 TB do szybkich kopii zapasowych.",
+      "description": "Zasilany bezpośrednio z portu USB, gotowy do pracy od razu po wyjęciu z pudełka.",
+      "price": 319.00,
+      "vatRate": 23.00,
+      "stockQuantity": 34,
+      "status": "ACTIVE",
+      "categorySlug": "dyski-zewnetrzne",
+      "manufacturerName": "Seagate",
+      "attributes": {
+        "Pojemność dysku": "2000",
+        "Interfejs": "USB 3.0",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/seagate-expansion-portable-2tb.jpg"
+      ]
+    },
+    {
+      "name": "WD Elements Portable 1TB USB 3.2",
+      "slug": "wd-elements-portable-1tb",
+      "sku": "SKU-090",
+      "ean": "5901000000904",
+      "shortDescription": "Kompaktowy dysk zewnętrzny HDD 1 TB o wysokiej niezawodności.",
+      "description": "Lekka obudowa mieszcząca się w kieszeni torby na laptopa.",
+      "price": 239.00,
+      "vatRate": 23.00,
+      "stockQuantity": 42,
+      "status": "ACTIVE",
+      "categorySlug": "dyski-zewnetrzne",
+      "manufacturerName": "WD",
+      "attributes": {
+        "Pojemność dysku": "1000",
+        "Interfejs": "USB 3.2 Gen 1",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/wd-elements-portable-1tb.jpg"
+      ]
+    },
+    {
+      "name": "Samsung Portable SSD T7 1TB USB 3.2 Gen 2",
+      "slug": "samsung-portable-ssd-t7-1tb",
+      "sku": "SKU-091",
+      "ean": "5901000000911",
+      "shortDescription": "Zewnętrzny dysk SSD z aluminiową obudową i transferem do 1050 MB/s.",
+      "description": "Odporny na upadki z wysokości do 2 metrów, z szyfrowaniem sprzętowym AES 256-bit.",
+      "price": 439.00,
+      "vatRate": 23.00,
+      "stockQuantity": 29,
+      "status": "ACTIVE",
+      "categorySlug": "dyski-zewnetrzne",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Pojemność dysku": "1000",
+        "Interfejs": "USB-C 3.2 Gen 2",
+        "Kolor": "Szary"
+      },
+      "images": [
+        "/images/products/samsung-portable-ssd-t7-1tb.jpg"
+      ]
+    },
+    {
+      "name": "Kingston XS1000 1TB External SSD",
+      "slug": "kingston-xs1000-1tb-external-ssd",
+      "sku": "SKU-092",
+      "ean": "5901000000928",
+      "shortDescription": "Kieszonkowy dysk zewnętrzny SSD o wadze zaledwie 29 g.",
+      "description": "Prędkość odczytu do 1050 MB/s w obudowie wielkości pendrive\u0027a.",
+      "price": 359.00,
+      "vatRate": 23.00,
+      "stockQuantity": 25,
+      "status": "ACTIVE",
+      "categorySlug": "dyski-zewnetrzne",
+      "manufacturerName": "Kingston",
+      "attributes": {
+        "Pojemność dysku": "1000",
+        "Interfejs": "USB-C 3.2 Gen 2",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/kingston-xs1000-1tb-external-ssd.jpg"
+      ]
+    },
+    {
+      "name": "Apple Smart Folio do iPad Air 11",
+      "slug": "apple-smart-folio-ipad-air-11",
+      "sku": "SKU-093",
+      "ean": "5901000000935",
+      "shortDescription": "Magnetyczne etui z funkcją automatycznego budzenia i usypiania ekranu.",
+      "description": "Składa się w wygodną podstawkę do pisania, czytania i oglądania filmów.",
+      "price": 399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 20,
+      "status": "ACTIVE",
+      "categorySlug": "etui-do-tabletow",
+      "manufacturerName": "Apple",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Kolor": "Grafitowy"
+      },
+      "images": [
+        "/images/products/apple-smart-folio-ipad-air-11.png"
+      ]
+    },
+    {
+      "name": "Samsung Book Cover do Galaxy Tab S9",
+      "slug": "samsung-book-cover-galaxy-tab-s9",
+      "sku": "SKU-094",
+      "ean": "5901000000942",
+      "shortDescription": "Oryginalne etui z magnetycznym mocowaniem i schowkiem na rysik S Pen.",
+      "description": "Umożliwia ustawienie tabletu w pionie oraz w poziomie.",
+      "price": 279.00,
+      "vatRate": 23.00,
+      "stockQuantity": 18,
+      "status": "ACTIVE",
+      "categorySlug": "etui-do-tabletow",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/samsung-book-cover-galaxy-tab-s9.jpg"
+      ]
+    },
+    {
+      "name": "Spigen Rugged Armor Pro do iPad 10.9",
+      "slug": "spigen-rugged-armor-pro-ipad-10-9",
+      "sku": "SKU-095",
+      "ean": "5901000000959",
+      "shortDescription": "Pancerne etui z technologią Air Cushion i dedykowanym miejscem na rysik.",
+      "description": "Wzmocnione ranty chronią tablet przed skutkami upadków.",
+      "price": 159.00,
+      "vatRate": 23.00,
+      "stockQuantity": 32,
+      "status": "ACTIVE",
+      "categorySlug": "etui-do-tabletow",
+      "manufacturerName": "Spigen",
+      "attributes": {
+        "Przekątna ekranu": "10.9",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/spigen-rugged-armor-pro-ipad-10-9.jpg"
+      ]
+    },
+    {
+      "name": "Targus Click-In Case do iPad Pro 13",
+      "slug": "targus-click-in-case-ipad-pro-13",
+      "sku": "SKU-096",
+      "ean": "5901000000966",
+      "shortDescription": "Etui ochronne klasy militarnej MIL-STD-810G na tablet 13 cali.",
+      "description": "Elastyczna tacka amortyzująca i magnetyczne zamknięcie klapki.",
+      "price": 189.00,
+      "vatRate": 23.00,
+      "stockQuantity": 15,
+      "status": "ACTIVE",
+      "categorySlug": "etui-do-tabletow",
+      "manufacturerName": "Targus",
+      "attributes": {
+        "Przekątna ekranu": "13.0",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/targus-click-in-case-ipad-pro-13.jpg"
+      ]
+    },
+    {
+      "name": "JBL Flip 6 Czarny",
+      "slug": "jbl-flip-6-czarny",
+      "sku": "SKU-097",
+      "ean": "5901000000973",
+      "shortDescription": "Wodoodporny głośnik Bluetooth IP67 o mocy 30 W z głębokim basem.",
+      "description": "Do 12 godzin odtwarzania muzyki i funkcja PartyBoost do łączenia wielu głośników.",
+      "price": 479.00,
+      "vatRate": 23.00,
+      "stockQuantity": 30,
+      "status": "ACTIVE",
+      "categorySlug": "glosniki-przenosne",
+      "manufacturerName": "JBL",
+      "attributes": {
+        "Moc": "30",
+        "Łączność bezprzewodowa": "true",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/jbl-flip-6-czarny.jpg"
+      ]
+    },
+    {
+      "name": "JBL Go 4 Niebieski",
+      "slug": "jbl-go-4-niebieski",
+      "sku": "SKU-098",
+      "ean": "5901000000980",
+      "shortDescription": "Ultrakompaktowy głośnik przenośny Bluetooth z obsługą Auracast.",
+      "description": "Zintegrowana pętla do zawieszenia i pełna odporność na wodę oraz pył IP67.",
+      "price": 189.00,
+      "vatRate": 23.00,
+      "stockQuantity": 45,
+      "status": "ACTIVE",
+      "categorySlug": "glosniki-przenosne",
+      "manufacturerName": "JBL",
+      "attributes": {
+        "Moc": "4",
+        "Łączność bezprzewodowa": "true",
+        "Kolor": "Niebieski"
+      },
+      "images": [
+        "/images/products/jbl-go-4-niebieski.jpg"
+      ]
+    },
+    {
+      "name": "Logitech Wonderboom 4",
+      "slug": "logitech-wonderboom-4",
+      "sku": "SKU-099",
+      "ean": "5901000000997",
+      "shortDescription": "Głośnik bezprzewodowy 360° z trybem Outdoor Boost i Podcast.",
+      "description": "Unosi się na wodzie i oferuje zasięg Bluetooth do 40 metrów.",
+      "price": 399.00,
+      "vatRate": 23.00,
+      "stockQuantity": 20,
+      "status": "ACTIVE",
+      "categorySlug": "glosniki-przenosne",
+      "manufacturerName": "Logitech",
+      "attributes": {
+        "Moc": "14",
+        "Łączność bezprzewodowa": "true",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/logitech-wonderboom-4.jpg"
+      ]
+    },
+    {
+      "name": "Samsung Music Frame HW-LS60D",
+      "slug": "samsung-music-frame-hw-ls60d",
+      "sku": "SKU-100",
+      "ean": "5901000001000",
+      "shortDescription": "Bezprzewodowy głośnik Wi-Fi / Bluetooth w formie ramki na zdjęcie.",
+      "description": "6 przetworników z obsługą Dolby Atmos i funkcją Q-Symphony.",
+      "price": 1299.00,
+      "vatRate": 23.00,
+      "stockQuantity": 10,
+      "status": "ACTIVE",
+      "categorySlug": "glosniki-przenosne",
+      "manufacturerName": "Samsung",
+      "attributes": {
+        "Moc": "120",
+        "Łączność bezprzewodowa": "true",
+        "Kolor": "Czarny"
+      },
+      "images": [
+        "/images/products/samsung-music-frame-hw-ls60d.jpg"
+      ]
+    },
+    {
+      "name": "3mk FlexibleGlass do iPad 10.9",
+      "slug": "3mk-flexibleglass-ipad-10-9",
+      "sku": "SKU-101",
+      "ean": "5901000001017",
+      "shortDescription": "Niepękające szkło hybrydowe wzmacniające ekran o 250%.",
+      "description": "Grubość zaledwie 0,3 mm zapewnia idealny poślizg rysika i palca.",
+      "price": 69.00,
+      "vatRate": 23.00,
+      "stockQuantity": 50,
+      "status": "ACTIVE",
+      "categorySlug": "ochrona-ekranu",
+      "manufacturerName": "3mk",
+      "attributes": {
+        "Przekątna ekranu": "10.9",
+        "Gwarancja": "24"
+      },
+      "images": [
+        "/images/products/3mk-flexibleglass-ipad-10-9.jpg"
+      ]
+    },
+    {
+      "name": "Spigen Glas.tR EZ Fit do iPad Pro 11",
+      "slug": "spigen-glastr-ez-fit-ipad-pro-11",
+      "sku": "SKU-102",
+      "ean": "5901000001024",
+      "shortDescription": "Szkło hartowane 9H z ramką pozycjonującą ułatwiającą montaż.",
+      "description": "Powłoka oleofobowa ogranicza powstawanie odcisków palców.",
+      "price": 109.00,
+      "vatRate": 23.00,
+      "stockQuantity": 36,
+      "status": "ACTIVE",
+      "categorySlug": "ochrona-ekranu",
+      "manufacturerName": "Spigen",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Gwarancja": "24"
+      },
+      "images": [
+        "/images/products/spigen-glastr-ez-fit-ipad-pro-11.jpg"
+      ]
+    },
+    {
+      "name": "3mk Paper Feeling do Samsung Galaxy Tab S9 11",
+      "slug": "3mk-paper-feeling-galaxy-tab-s9",
+      "sku": "SKU-103",
+      "ean": "5901000001031",
+      "shortDescription": "Matowa folia ochronna imitująca fakturę kartki papieru.",
+      "description": "Idealna do rysowania i pisania rysikiem S Pen bez refleksów świetlnych.",
+      "price": 79.00,
+      "vatRate": 23.00,
+      "stockQuantity": 40,
+      "status": "ACTIVE",
+      "categorySlug": "ochrona-ekranu",
+      "manufacturerName": "3mk",
+      "attributes": {
+        "Przekątna ekranu": "11.0",
+        "Gwarancja": "24"
+      },
+      "images": [
+        "/images/products/3mk-paper-feeling-galaxy-tab-s9.jpg"
+      ]
+    },
+    {
+      "name": "Spigen Glas.tR Slim do Microsoft Surface Pro 11",
+      "slug": "spigen-glastr-slim-surface-pro-11",
+      "sku": "SKU-104",
+      "ean": "5901000001048",
+      "shortDescription": "Szkło hartowane 9H na ekran 13 cali kompatybilne z rysikiem Surface Slim Pen.",
+      "description": "Zaokrąglone krawędzie 2.5D oraz pełna przejrzystość obrazu.",
+      "price": 119.00,
+      "vatRate": 23.00,
+      "stockQuantity": 28,
+      "status": "ACTIVE",
+      "categorySlug": "ochrona-ekranu",
+      "manufacturerName": "Spigen",
+      "attributes": {
+        "Przekątna ekranu": "13.0",
+        "Gwarancja": "24"
+      },
+      "images": [
+        "/images/products/spigen-glastr-slim-surface-pro-11.jpg"
+      ]
+    }
+  ]
+}

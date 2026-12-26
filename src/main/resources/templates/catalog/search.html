@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(${#strings.isEmpty(query) ? 'Wyszukiwarka' : 'Szukaj: ' + query}, 'http://kakuteshop.pl/szukaj' + (${#strings.isEmpty(query)} ? '' : '?q=' + ${query}), ~{::section})}">
+<body>
+<section class="catalog-view">
+
+    <!-- PASEK WYSZUKIWANIA I SORTOWANIA -->
+    <div class="catalog-toolbar">
+        <form id="search-form"
+              th:action="@{/szukaj}"
+              method="get"
+              class="search-group"
+              style="flex:1; gap:6px;">
+            <label for="search-query"><strong>Szukaj:</strong></label>
+            <input id="search-query"
+                   type="text"
+                   name="q"
+                   th:value="${query}"
+                   class="win95-input"
+                   style="min-width:220px; flex:1; max-width:380px;"
+                   placeholder="Nazwa, producent, kategoria lub EAN..."
+                   autofocus>
+
+            <label for="search-sort">Sortuj:</label>
+            <select id="search-sort" name="sort" class="win95-input">
+                <option value="name,asc"
+                        th:selected="${param.sort == null or param.sort[0] == 'name,asc'}">Nazwa A-Z</option>
+                <option value="name,desc"
+                        th:selected="${param.sort != null and param.sort[0] == 'name,desc'}">Nazwa Z-A</option>
+                <option value="price,asc"
+                        th:selected="${param.sort != null and param.sort[0] == 'price,asc'}">Cena rosnąco</option>
+                <option value="price,desc"
+                        th:selected="${param.sort != null and param.sort[0] == 'price,desc'}">Cena malejąco</option>
+            </select>
+
+            <button type="submit" class="win95-btn primary-btn">Szukaj</button>
+            <a th:if="${!#strings.isEmpty(query)}" th:href="@{/szukaj}" class="win95-btn">Wyczyść</a>
+        </form>
+
+        <div th:if="${!#strings.isEmpty(query)}">
+            Wyników: <strong th:text="${products.totalElements}">0</strong>
+        </div>
+    </div>
+
+    <!-- WYNIKI WYSZUKIWANIA -->
+    <div class="sunken-panel catalog-scroll-area">
+
+        <div th:if="${#strings.isEmpty(query)}" class="alert-box">
+            Wpisz szukaną frazę powyżej (np. <strong>RTX</strong>, <strong>Lenovo</strong>, <strong>SSD</strong> lub kod <strong>EAN</strong>) i kliknij <strong>Szukaj</strong>.
+        </div>
+
+        <div th:if="${!#strings.isEmpty(query) and products.empty}" class="alert-box">
+            Brak produktów pasujących do frazy: <strong th:text="${query}">fraza</strong>.
+        </div>
+
+        <div th:if="${!products.empty}" class="product-grid">
+            <article th:each="product : ${products.content}" class="product-card">
+                <div>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-bottom:4px;">
+                        <span class="product-badge" th:text="${product.manufacturerName}">Producent</span>
+                        <a th:href="@{/kategorie/{slug}(slug=${product.categorySlug})}"
+                           class="win95-btn btn-xs"
+                           th:text="${product.categoryName}">Kategoria</a>
+                    </div>
+
+                    <h4 class="product-title">
+                        <a th:href="@{/produkty/{slug}(slug=${product.slug})}"
+                           th:text="${product.name}"
+                           style="color:var(--win-navy); text-decoration:none;">Nazwa produktu</a>
+                    </h4>
+
+                    <p class="product-spec" th:text="${product.shortDescription}">Krótki opis</p>
+
+                    <p class="product-spec" style="margin-top:4px; color:#444;">
+                        Stan: <strong th:text="${product.stockQuantity}">0</strong> szt.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="product-price"
+                         th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                        0,00 PLN
+                    </div>
+                    <div class="product-actions">
+                        <a th:href="@{/produkty/{slug}(slug=${product.slug})}"
+                           class="win95-btn primary-btn">Zobacz produkt</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- PAGINACJA -->
+        <div th:if="${products.totalPages > 1}"
+             style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:14px;">
+            <button type="submit"
+                    form="search-form"
+                    name="page"
+                    th:value="${products.number - 1}"
+                    th:disabled="${!products.hasPrevious()}"
+                    class="win95-btn">← Poprzednia</button>
+
+            <span>
+                Strona <strong th:text="${products.number + 1}">1</strong>
+                z <strong th:text="${products.totalPages}">1</strong>
+            </span>
+
+            <button type="submit"
+                    form="search-form"
+                    name="page"
+                    th:value="${products.number + 1}"
+                    th:disabled="${!products.hasNext()}"
+                    class="win95-btn">Następna →</button>
+        </div>
+
+        <!-- DEBUG MODELU -->
+        <details style="margin-top:16px;">
+            <summary style="cursor:pointer; font-weight:bold;">Podgląd danych z kontrolera (debug)</summary>
+            <div style="margin-top:6px; font-size:11px; line-height:1.5;">
+                <div><strong>query:</strong> <span th:text="${query}"></span></div>
+                <div><strong>products page:</strong>
+                    <span th:text="'size=' + ${products.size} + ', number=' + ${products.number} + ', totalElements=' + ${products.totalElements}"></span>
+                </div>
+            </div>
+        </details>
+
+    </div>
+</section>
+</body>
+</html>

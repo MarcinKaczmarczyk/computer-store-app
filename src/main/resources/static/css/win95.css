@@ -1,0 +1,693 @@
+:root {
+    --win-teal: #008080;
+    --win-gray: #c0c0c0;
+    --win-light: #dfdfdf;
+    --win-white: #ffffff;
+    --win-dark: #808080;
+    --win-black: #000000;
+    --win-navy: #000080;
+    --win-navy-light: #1084d0;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+    font-size: 12px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--win-teal);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PULPIT I KOLUMNA IKON */
+#desktop {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 30px);
+}
+
+.desktop-icons {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    width: 92px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 5;
+}
+
+.desktop-icon {
+    background: transparent;
+    border: 1px dotted transparent;
+    color: var(--win-white);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    cursor: pointer;
+    text-align: center;
+    text-shadow: 1px 1px 0 var(--win-black);
+}
+
+.desktop-icon:hover,
+.desktop-icon:focus {
+    border-color: var(--win-white);
+    background-color: rgba(0, 0, 128, 0.35);
+    outline: none;
+}
+
+.icon-svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* RAMKI 3D WINDOWS 95 */
+.win95-window,
+.start-menu,
+.win95-dialog-box {
+    background-color: var(--win-gray);
+    border-top: 2px solid var(--win-white);
+    border-left: 2px solid var(--win-white);
+    border-right: 2px solid var(--win-black);
+    border-bottom: 2px solid var(--win-black);
+    box-shadow: inset 1px 1px 0 var(--win-light), inset -1px -1px 0 var(--win-dark);
+}
+
+.sunken-panel {
+    background-color: var(--win-white);
+    border-top: 2px solid var(--win-dark);
+    border-left: 2px solid var(--win-dark);
+    border-right: 2px solid var(--win-white);
+    border-bottom: 2px solid var(--win-white);
+    box-shadow: inset 1px 1px 0 var(--win-black);
+}
+
+/* STATYCZNE OKNO PRZEGLĄDARKI:
+   Minimalne odstępy (12px) od góry, prawej i dołu (nad paskiem zadań),
+   oraz większy odstęp (116px) od lewej, aby ikony pulpitu były zawsze widoczne */
+.browser-static {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    bottom: 42px;
+    left: 116px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+/* PASEK TYTUŁOWY */
+.title-bar {
+    background: linear-gradient(90deg, var(--win-navy), var(--win-navy-light));
+    color: var(--win-white);
+    padding: 3px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    user-select: none;
+}
+
+.title-bar-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.title-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    background: var(--win-white);
+    color: var(--win-navy);
+    font-weight: bold;
+    font-size: 11px;
+    border: 1px solid var(--win-black);
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+}
+
+/* PRZYCISKI */
+.win-btn,
+.win95-btn,
+.start-btn {
+    background-color: var(--win-gray);
+    color: var(--win-black);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 2px solid var(--win-white);
+    border-left: 2px solid var(--win-white);
+    border-right: 2px solid var(--win-black);
+    border-bottom: 2px solid var(--win-black);
+    box-shadow: inset -1px -1px 0 var(--win-dark);
+    cursor: pointer;
+    user-select: none;
+}
+
+.win-btn {
+    width: 18px;
+    height: 16px;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 0;
+}
+
+.win95-btn {
+    padding: 4px 10px;
+}
+
+.btn-xs {
+    padding: 1px 6px;
+    font-size: 11px;
+}
+
+.win-btn:active,
+.win95-btn:active,
+.win95-btn.active,
+.start-btn.active {
+    border-top: 2px solid var(--win-black);
+    border-left: 2px solid var(--win-black);
+    border-right: 2px solid var(--win-white);
+    border-bottom: 2px solid var(--win-white);
+    box-shadow: inset 1px 1px 0 var(--win-dark);
+}
+
+.primary-btn {
+    font-weight: bold;
+    outline: 1px dotted var(--win-black);
+    outline-offset: -4px;
+}
+
+/* PASKI MENU, NAWIGACJI I ADRESU */
+.menu-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 3px 8px;
+    border-bottom: 1px solid var(--win-dark);
+}
+
+.menu-bar a,
+.menu-link-btn {
+    background: transparent;
+    border: none;
+    color: var(--win-black);
+    text-decoration: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.menu-user-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-logout-form {
+    display: inline;
+    margin-left: 6px;
+}
+
+.browser-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 6px;
+    border-top: 1px solid var(--win-white);
+    border-bottom: 1px solid var(--win-dark);
+}
+
+.nav-cart-btn {
+    margin-left: auto;
+    font-weight: bold;
+}
+
+.address-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-top: 1px solid var(--win-white);
+}
+
+.address-bar input {
+    flex: 1;
+    background: var(--win-white);
+}
+
+.win95-input {
+    background: var(--win-white);
+    border-top: 2px solid var(--win-dark);
+    border-left: 2px solid var(--win-dark);
+    border-right: 2px solid var(--win-white);
+    border-bottom: 2px solid var(--win-white);
+    padding: 4px 6px;
+    outline: none;
+}
+
+.win95-input:focus {
+    background-color: #fffff5;
+}
+
+/* OBSZAR TREŚCI PRZEGLĄDARKI */
+.browser-viewport {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 6px;
+}
+
+/* WIDOK KATALOGU (INDEX) */
+.catalog-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 6px;
+}
+
+.catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-group,
+.search-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.catalog-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.product-card {
+    background: var(--win-gray);
+    border-top: 2px solid var(--win-white);
+    border-left: 2px solid var(--win-white);
+    border-right: 2px solid var(--win-black);
+    border-bottom: 2px solid var(--win-black);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.product-thumb {
+    background: var(--win-teal);
+    border: 1px solid var(--win-dark);
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-badge {
+    font-size: 10px;
+    background: var(--win-navy);
+    color: var(--win-white);
+    padding: 1px 5px;
+    display: inline-block;
+}
+
+.product-title {
+    font-weight: bold;
+    margin: 4px 0 2px 0;
+}
+
+.product-spec {
+    color: #222;
+    font-size: 11px;
+    margin: 0;
+}
+
+.product-price {
+    font-weight: bold;
+    color: var(--win-navy);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.product-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.product-actions .win95-btn {
+    flex: 1;
+}
+
+/* WIDOKI LOGOWANIA I REJESTRACJI */
+.auth-page-view {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.auth-card-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    background-color: #e6e6e6;
+}
+
+.win95-dialog-box {
+    width: 100%;
+    max-width: 440px;
+    padding: 16px;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.dialog-header h2 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: var(--win-navy);
+}
+
+.dialog-header p {
+    margin: 0;
+    color: #222;
+}
+
+.win95-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.win95-hr {
+    border: none;
+    border-top: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-white);
+    margin: 14px 0;
+}
+
+.auth-switch-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.alert-box {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--win-black);
+    background: var(--win-white);
+}
+
+.alert-success {
+    border-left: 4px solid #008000;
+    color: #005500;
+}
+
+.alert-error {
+    border-left: 4px solid #cc0000;
+    color: #990000;
+}
+
+.field-error {
+    color: #aa0000;
+    font-size: 11px;
+}
+
+/* PASEK STANU PRZEGLĄDARKI */
+.status-bar {
+    display: flex;
+    gap: 4px;
+    padding: 2px 6px 4px 6px;
+}
+
+.status-field {
+    flex: 1;
+    padding: 2px 6px;
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-white);
+    border-bottom: 1px solid var(--win-white);
+    font-size: 11px;
+}
+
+.status-zone {
+    max-width: 240px;
+}
+
+/* OKNA MODALNE (KOSZYK, OPIS, README) */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+}
+
+.modal-dialog {
+    width: 92%;
+    max-width: 480px;
+}
+
+.window-body {
+    padding: 10px;
+}
+
+.cart-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cart-list {
+    min-height: 180px;
+    max-height: 280px;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--win-dark);
+    gap: 8px;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cart-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.readme-box {
+    padding: 10px;
+    line-height: 1.45;
+}
+
+/* PASEK ZADAŃ I MENU START */
+#taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: var(--win-gray);
+    border-top: 2px solid var(--win-white);
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    gap: 4px;
+    z-index: 1000;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    height: 24px;
+}
+
+.win-flag {
+    display: grid;
+    grid-template-columns: repeat(2, 5px);
+    gap: 1px;
+}
+
+.win-flag i {
+    display: block;
+    width: 5px;
+    height: 5px;
+}
+
+.taskbar-divider {
+    width: 2px;
+    height: 22px;
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-white);
+}
+
+.taskbar-tasks {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.task-item {
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 2px 10px;
+    height: 24px;
+}
+
+.systray {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 8px;
+    height: 24px;
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-white);
+    border-bottom: 1px solid var(--win-white);
+}
+
+.systray-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.start-menu {
+    position: fixed;
+    bottom: 30px;
+    left: 2px;
+    width: 230px;
+    display: flex;
+    z-index: 1001;
+}
+
+.start-banner {
+    width: 26px;
+    background: linear-gradient(0deg, var(--win-navy), var(--win-navy-light));
+    color: var(--win-white);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 8px 4px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.start-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    flex: 1;
+}
+
+.start-list li button,
+.start-list li a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 6px 8px;
+    color: var(--win-black);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.start-list li button:hover,
+.start-list li a:hover {
+    background: var(--win-navy);
+    color: var(--win-white);
+}
+
+.start-separator {
+    border-top: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-white);
+    margin: 4px 0;
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Katalog Sprzętu', 'http://kakuteshop.pl/', ~{::section})}">
+<body>
+<section class="catalog-view">
+    <div class="catalog-toolbar">
+        <div class="filter-group" id="category-filters">
+            <button type="button" class="win95-btn active" data-category="ALL">Wszystkie</button>
+            <button type="button" class="win95-btn" data-category="CPU">Procesory</button>
+            <button type="button" class="win95-btn" data-category="GPU">Karty Graficzne</button>
+            <button type="button" class="win95-btn" data-category="RAM">Pamięć RAM</button>
+            <button type="button" class="win95-btn" data-category="STORAGE">Dyski i Napędy</button>
+        </div>
+        <div class="search-group">
+            <label for="search-input">Szukaj:</label>
+            <input type="text" id="search-input" class="win95-input" placeholder="np. Pentium, Ryzen, Voodoo...">
+        </div>
+    </div>
+
+    <div class="sunken-panel catalog-scroll-area">
+        <div id="product-grid" class="product-grid"></div>
+    </div>
+</section>
+</body>
+</html>

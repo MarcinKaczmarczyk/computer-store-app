@@ -1,0 +1,562 @@
+/*:root {*/
+/*    --win-teal: #008080;*/
+/*    --win-gray: #c0c0c0;*/
+/*    --win-light: #dfdfdf;*/
+/*    --win-white: #ffffff;*/
+/*    --win-dark: #808080;*/
+/*    --win-black: #000000;*/
+/*    --win-navy: #000080;*/
+/*    --win-navy-light: #1084d0;*/
+/*}*/
+
+/** {*/
+/*    box-sizing: border-box;*/
+/*    font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;*/
+/*    font-size: 12px;*/
+/*}*/
+
+/*body {*/
+/*    margin: 0;*/
+/*    padding: 0;*/
+/*    background-color: var(--win-teal);*/
+/*    height: 100vh;*/
+/*    overflow: hidden;*/
+/*    user-select: none;*/
+/*}*/
+
+/*.hidden {*/
+/*    display: none !important;*/
+/*}*/
+
+/*!* PULPIT I IKONY *!*/
+/*#desktop {*/
+/*    position: relative;*/
+/*    width: 100%;*/
+/*    height: calc(100vh - 30px);*/
+/*    padding: 14px;*/
+/*}*/
+
+/*.desktop-icons {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    gap: 18px;*/
+/*    width: 86px;*/
+/*}*/
+
+/*.desktop-icon {*/
+/*    background: transparent;*/
+/*    border: 1px dotted transparent;*/
+/*    color: var(--win-white);*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    align-items: center;*/
+/*    gap: 5px;*/
+/*    padding: 4px;*/
+/*    cursor: pointer;*/
+/*    text-align: center;*/
+/*    text-shadow: 1px 1px 0 var(--win-black);*/
+/*}*/
+
+/*.desktop-icon:focus {*/
+/*    border-color: var(--win-white);*/
+/*    background-color: rgba(0, 0, 128, 0.35);*/
+/*}*/
+
+/*.icon-svg {*/
+/*    width: 34px;*/
+/*    height: 34px;*/
+/*}*/
+
+/*!* RAMKI 3D WINDOWS 95 *!*/
+/*.win95-window,*/
+/*.start-menu {*/
+/*    background-color: var(--win-gray);*/
+/*    border-top: 2px solid var(--win-white);*/
+/*    border-left: 2px solid var(--win-white);*/
+/*    border-right: 2px solid var(--win-black);*/
+/*    border-bottom: 2px solid var(--win-black);*/
+/*    box-shadow: inset 1px 1px 0 var(--win-light), inset -1px -1px 0 var(--win-dark);*/
+/*}*/
+
+/*.win95-window {*/
+/*    position: absolute;*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    z-index: 10;*/
+/*    max-width: calc(100vw - 16px);*/
+/*    max-height: calc(100vh - 42px);*/
+/*}*/
+
+/*.win95-window.maximized {*/
+/*    top: 0 !important;*/
+/*    left: 0 !important;*/
+/*    width: 100vw !important;*/
+/*    height: calc(100vh - 30px) !important;*/
+/*    max-width: 100vw;*/
+/*    max-height: calc(100vh - 30px);*/
+/*}*/
+
+/*.sunken-panel {*/
+/*    background-color: var(--win-white);*/
+/*    border-top: 2px solid var(--win-dark);*/
+/*    border-left: 2px solid var(--win-dark);*/
+/*    border-right: 2px solid var(--win-white);*/
+/*    border-bottom: 2px solid var(--win-white);*/
+/*    box-shadow: inset 1px 1px 0 var(--win-black);*/
+/*}*/
+
+/*!* PASEK TYTUŁOWY *!*/
+/*.title-bar {*/
+/*    background: linear-gradient(90deg, var(--win-navy), var(--win-navy-light));*/
+/*    color: var(--win-white);*/
+/*    padding: 3px 5px;*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*    font-weight: bold;*/
+/*    cursor: move;*/
+/*}*/
+
+/*.win95-window:not(.active-window) .title-bar {*/
+/*    background: var(--win-dark);*/
+/*    color: var(--win-light);*/
+/*}*/
+
+/*.title-bar-text {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 6px;*/
+/*}*/
+
+/*.title-dot {*/
+/*    width: 10px;*/
+/*    height: 10px;*/
+/*    background: var(--win-gray);*/
+/*    border: 1px solid var(--win-black);*/
+/*    display: inline-block;*/
+/*}*/
+
+/*.title-bar-controls {*/
+/*    display: flex;*/
+/*    gap: 2px;*/
+/*}*/
+
+/*.win-btn,*/
+/*.win95-btn,*/
+/*.start-btn,*/
+/*.tab-btn {*/
+/*    background-color: var(--win-gray);*/
+/*    color: var(--win-black);*/
+/*    border-top: 2px solid var(--win-white);*/
+/*    border-left: 2px solid var(--win-white);*/
+/*    border-right: 2px solid var(--win-black);*/
+/*    border-bottom: 2px solid var(--win-black);*/
+/*    box-shadow: inset -1px -1px 0 var(--win-dark);*/
+/*    cursor: pointer;*/
+/*}*/
+
+/*.win-btn {*/
+/*    width: 18px;*/
+/*    height: 16px;*/
+/*    font-size: 10px;*/
+/*    font-weight: bold;*/
+/*    line-height: 10px;*/
+/*    padding: 0;*/
+/*}*/
+
+/*.win95-btn {*/
+/*    padding: 4px 10px;*/
+/*}*/
+
+/*.win-btn:active,*/
+/*.win95-btn:active,*/
+/*.win95-btn.active,*/
+/*.start-btn.active {*/
+/*    border-top: 2px solid var(--win-black);*/
+/*    border-left: 2px solid var(--win-black);*/
+/*    border-right: 2px solid var(--win-white);*/
+/*    border-bottom: 2px solid var(--win-white);*/
+/*    box-shadow: inset 1px 1px 0 var(--win-dark);*/
+/*}*/
+
+/*.primary-btn {*/
+/*    font-weight: bold;*/
+/*    outline: 1px dotted var(--win-black);*/
+/*    outline-offset: -4px;*/
+/*}*/
+
+/*!* MENU I PASKI NARZĘDZI *!*/
+/*.menu-bar {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 14px;*/
+/*    padding: 3px 8px;*/
+/*    border-bottom: 1px solid var(--win-dark);*/
+/*}*/
+
+/*.menu-bar span {*/
+/*    cursor: pointer;*/
+/*}*/
+
+/*.menu-user-status {*/
+/*    margin-left: auto;*/
+/*}*/
+
+/*.toolbar {*/
+/*    display: flex;*/
+/*    flex-wrap: wrap;*/
+/*    justify-content: space-between;*/
+/*    gap: 6px;*/
+/*    padding: 6px;*/
+/*    border-top: 1px solid var(--win-white);*/
+/*    border-bottom: 1px solid var(--win-dark);*/
+/*}*/
+
+/*.filter-group,*/
+/*.toolbar-right {*/
+/*    display: flex;*/
+/*    flex-wrap: wrap;*/
+/*    gap: 4px;*/
+/*    align-items: center;*/
+/*}*/
+
+/*.address-bar {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 6px;*/
+/*    padding: 4px 6px;*/
+/*    border-top: 1px solid var(--win-white);*/
+/*}*/
+
+/*.address-bar input {*/
+/*    flex: 1;*/
+/*    background: #f4f4f4;*/
+/*}*/
+
+/*.win95-input {*/
+/*    background: var(--win-white);*/
+/*    border-top: 2px solid var(--win-dark);*/
+/*    border-left: 2px solid var(--win-dark);*/
+/*    border-right: 2px solid var(--win-white);*/
+/*    border-bottom: 2px solid var(--win-white);*/
+/*    padding: 3px 6px;*/
+/*    outline: none;*/
+/*}*/
+
+/*!* KATALOG PRODUKTÓW *!*/
+/*.window-body {*/
+/*    padding: 8px;*/
+/*    flex: 1;*/
+/*    overflow: auto;*/
+/*}*/
+
+/*.catalog-container {*/
+/*    margin: 0 6px 6px 6px;*/
+/*    padding: 10px;*/
+/*}*/
+
+/*.product-grid {*/
+/*    display: grid;*/
+/*    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));*/
+/*    gap: 10px;*/
+/*}*/
+
+/*.product-card {*/
+/*    background: var(--win-gray);*/
+/*    border-top: 2px solid var(--win-white);*/
+/*    border-left: 2px solid var(--win-white);*/
+/*    border-right: 2px solid var(--win-black);*/
+/*    border-bottom: 2px solid var(--win-black);*/
+/*    padding: 8px;*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    justify-content: space-between;*/
+/*    gap: 6px;*/
+/*}*/
+
+/*.product-thumb {*/
+/*    background: var(--win-teal);*/
+/*    border: 1px solid var(--win-dark);*/
+/*    height: 76px;*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    justify-content: center;*/
+/*}*/
+
+/*.product-badge {*/
+/*    font-size: 10px;*/
+/*    background: var(--win-navy);*/
+/*    color: var(--win-white);*/
+/*    padding: 1px 5px;*/
+/*    align-self: flex-start;*/
+/*}*/
+
+/*.product-title {*/
+/*    font-weight: bold;*/
+/*    margin: 0;*/
+/*}*/
+
+/*.product-spec {*/
+/*    color: #222;*/
+/*    font-size: 11px;*/
+/*    margin: 0;*/
+/*}*/
+
+/*.product-price {*/
+/*    font-weight: bold;*/
+/*    color: var(--win-navy);*/
+/*    font-size: 13px;*/
+/*}*/
+
+/*.product-actions {*/
+/*    display: flex;*/
+/*    gap: 4px;*/
+/*}*/
+
+/*.product-actions .win95-btn {*/
+/*    flex: 1;*/
+/*}*/
+
+/*!* PASEK STANU *!*/
+/*.status-bar {*/
+/*    display: flex;*/
+/*    gap: 4px;*/
+/*    padding: 2px 6px 4px 6px;*/
+/*}*/
+
+/*.status-field {*/
+/*    flex: 1;*/
+/*    padding: 2px 6px;*/
+/*    border-top: 1px solid var(--win-dark);*/
+/*    border-left: 1px solid var(--win-dark);*/
+/*    border-right: 1px solid var(--win-white);*/
+/*    border-bottom: 1px solid var(--win-white);*/
+/*    font-size: 11px;*/
+/*}*/
+
+/*!* KOSZYK *!*/
+/*.cart-body {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    gap: 8px;*/
+/*}*/
+
+/*.cart-list {*/
+/*    flex: 1;*/
+/*    min-height: 220px;*/
+/*    padding: 8px;*/
+/*    overflow-y: auto;*/
+/*}*/
+
+/*.cart-item {*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*    padding: 6px 0;*/
+/*    border-bottom: 1px dotted var(--win-dark);*/
+/*    gap: 8px;*/
+/*}*/
+
+/*.cart-item-controls {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 4px;*/
+/*}*/
+
+/*.cart-summary {*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*}*/
+
+/*.cart-total-box {*/
+/*    display: flex;*/
+/*    gap: 8px;*/
+/*    align-items: center;*/
+/*    font-size: 13px;*/
+/*}*/
+
+/*.cart-actions {*/
+/*    display: flex;*/
+/*    gap: 6px;*/
+/*}*/
+
+/*!* ZAKŁADKI LOGOWANIA *!*/
+/*.win95-tabs {*/
+/*    display: flex;*/
+/*    gap: 2px;*/
+/*    margin-bottom: -2px;*/
+/*}*/
+
+/*.tab-btn {*/
+/*    padding: 4px 12px;*/
+/*    border-bottom: none;*/
+/*}*/
+
+/*.tab-btn.active {*/
+/*    background: var(--win-gray);*/
+/*    font-weight: bold;*/
+/*    padding-bottom: 6px;*/
+/*    z-index: 2;*/
+/*}*/
+
+/*.tab-content {*/
+/*    display: none;*/
+/*    border-top: 2px solid var(--win-white);*/
+/*    border-left: 2px solid var(--win-white);*/
+/*    border-right: 2px solid var(--win-black);*/
+/*    border-bottom: 2px solid var(--win-black);*/
+/*    padding: 12px;*/
+/*}*/
+
+/*.tab-content.active {*/
+/*    display: block;*/
+/*}*/
+
+/*.win95-form {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    gap: 8px;*/
+/*}*/
+
+/*.form-row {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    gap: 3px;*/
+/*}*/
+
+/*.form-actions {*/
+/*    display: flex;*/
+/*    justify-content: flex-end;*/
+/*    gap: 6px;*/
+/*    margin-top: 8px;*/
+/*}*/
+
+/*.readme-box {*/
+/*    padding: 10px;*/
+/*    line-height: 1.45;*/
+/*}*/
+
+/*!* PASEK ZADAŃ I MENU START *!*/
+/*#taskbar {*/
+/*    position: fixed;*/
+/*    bottom: 0;*/
+/*    left: 0;*/
+/*    width: 100%;*/
+/*    height: 30px;*/
+/*    background: var(--win-gray);*/
+/*    border-top: 2px solid var(--win-white);*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    padding: 2px 4px;*/
+/*    gap: 4px;*/
+/*    z-index: 1000;*/
+/*}*/
+
+/*.start-btn {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 5px;*/
+/*    padding: 2px 8px;*/
+/*    height: 24px;*/
+/*}*/
+
+/*.win-flag {*/
+/*    display: grid;*/
+/*    grid-template-columns: repeat(2, 5px);*/
+/*    gap: 1px;*/
+/*}*/
+
+/*.win-flag i {*/
+/*    display: block;*/
+/*    width: 5px;*/
+/*    height: 5px;*/
+/*}*/
+
+/*.taskbar-divider {*/
+/*    width: 2px;*/
+/*    height: 22px;*/
+/*    border-left: 1px solid var(--win-dark);*/
+/*    border-right: 1px solid var(--win-white);*/
+/*}*/
+
+/*.taskbar-tasks {*/
+/*    display: flex;*/
+/*    gap: 4px;*/
+/*    flex: 1;*/
+/*    overflow: hidden;*/
+/*}*/
+
+/*.task-item {*/
+/*    max-width: 170px;*/
+/*    white-space: nowrap;*/
+/*    overflow: hidden;*/
+/*    text-overflow: ellipsis;*/
+/*    padding: 2px 8px;*/
+/*    height: 24px;*/
+/*    text-align: left;*/
+/*}*/
+
+/*.systray {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 8px;*/
+/*    padding: 2px 8px;*/
+/*    height: 24px;*/
+/*    border-top: 1px solid var(--win-dark);*/
+/*    border-left: 1px solid var(--win-dark);*/
+/*    border-right: 1px solid var(--win-white);*/
+/*    border-bottom: 1px solid var(--win-white);*/
+/*}*/
+
+/*.start-menu {*/
+/*    position: fixed;*/
+/*    bottom: 30px;*/
+/*    left: 2px;*/
+/*    width: 230px;*/
+/*    display: flex;*/
+/*    z-index: 1001;*/
+/*}*/
+
+/*.start-banner {*/
+/*    width: 26px;*/
+/*    background: linear-gradient(0deg, var(--win-navy), var(--win-navy-light));*/
+/*    color: var(--win-white);*/
+/*    writing-mode: vertical-rl;*/
+/*    transform: rotate(180deg);*/
+/*    padding: 8px 4px;*/
+/*    font-size: 14px;*/
+/*    letter-spacing: 1px;*/
+/*}*/
+
+/*.start-list {*/
+/*    list-style: none;*/
+/*    margin: 0;*/
+/*    padding: 4px;*/
+/*    flex: 1;*/
+/*}*/
+
+/*.start-list li button,*/
+/*.start-list li a {*/
+/*    display: block;*/
+/*    width: 100%;*/
+/*    text-align: left;*/
+/*    background: transparent;*/
+/*    border: none;*/
+/*    padding: 6px 8px;*/
+/*    color: var(--win-black);*/
+/*    text-decoration: none;*/
+/*    cursor: pointer;*/
+/*}*/
+
+/*.start-list li button:hover,*/
+/*.start-list li a:hover {*/
+/*    background: var(--win-navy);*/
+/*    color: var(--win-white);*/
+/*}*/
+
+/*.start-separator {*/
+/*    border-top: 1px solid var(--win-dark);*/
+/*    border-bottom: 1px solid var(--win-white);*/
+/*    margin: 4px 0;*/
+/*}*/

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Rejestracja nowego konta', 'http://kakuteshop.pl/register', ~{::section})}">
+<body>
+<section class="auth-page-view">
+    <div class="sunken-panel auth-card-wrapper">
+        <div class="win95-dialog-box">
+            <div class="dialog-header">
+                <svg viewBox="0 0 32 32" width="32" height="32">
+                    <rect x="4" y="3" width="20" height="26" fill="#fff" stroke="#000" stroke-width="2"/>
+                    <line x1="8" y1="9" x2="20" y2="9" stroke="#000080" stroke-width="2"/>
+                    <line x1="8" y1="14" x2="20" y2="14" stroke="#808080" stroke-width="2"/>
+                    <line x1="8" y1="19" x2="15" y2="19" stroke="#808080" stroke-width="2"/>
+                    <polygon points="17,24 27,14 30,17 20,27 16,28" fill="#ffff00" stroke="#000" stroke-width="1.5"/>
+                </svg>
+                <div>
+                    <h2>Kreator rejestracji nowego klienta</h2>
+                    <p>Utwórz konto, aby składać zamówienia i śledzić ich realizację.</p>
+                </div>
+            </div>
+
+            <form th:action="@{/register}" th:object="${registerRequest}" method="post" class="win95-form">
+                <div class="form-grid-2">
+                    <div class="form-row">
+                        <label for="firstName">Imię:</label>
+                        <input type="text" id="firstName" th:field="*{firstName}" class="win95-input" required>
+                        <span class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="lastName">Nazwisko:</label>
+                        <input type="text" id="lastName" th:field="*{lastName}" class="win95-input" required>
+                        <span class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Adres e-mail:</label>
+                    <input type="email" id="email" th:field="*{email}" class="win95-input" placeholder="jan.kowalski@domena.pl" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Hasło (od 8 do 72 znaków):</label>
+                    <input type="password" id="password" th:field="*{password}" class="win95-input" minlength="8" maxlength="72" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="win95-btn primary-btn">Zarejestruj konto</button>
+                    <a th:href="@{/}" class="win95-btn">Anuluj</a>
+                </div>
+            </form>
+
+            <hr class="win95-hr">
+
+            <div class="auth-switch-footer">
+                <span>Masz już zarejestrowane konto?</span>
+                <a th:href="@{/login}" class="win95-btn">← Powrót do logowania</a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

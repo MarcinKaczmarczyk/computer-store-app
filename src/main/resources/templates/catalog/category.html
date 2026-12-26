@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(${category.name}, 'http://kakuteshop.pl/kategorie/' + ${category.slug}, ~{::section})}">
+<body>
+<section class="catalog-view">
+
+    <!-- BREADCRUMBS I NAGŁÓWEK KATEGORII -->
+    <div class="catalog-toolbar">
+        <nav aria-label="Ścieżka kategorii" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <a th:href="@{/}" class="win95-btn btn-xs">Start</a>
+            <th:block th:each="crumb : ${breadcrumbs}">
+                <span>›</span>
+                <a th:href="@{/kategorie/{slug}(slug=${crumb.slug})}"
+                   th:text="${crumb.name}"
+                   th:classappend="${crumb.id == category.id} ? ' active' : ''"
+                   class="win95-btn btn-xs">Kategoria</a>
+            </th:block>
+        </nav>
+
+        <div>
+            Znaleziono produktów: <strong th:text="${products.totalElements}">0</strong>
+        </div>
+    </div>
+
+    <!-- PODKATEGORIE -->
+    <div th:if="${!#lists.isEmpty(subcategories)}" class="filter-group">
+        <strong>Podkategorie:</strong>
+        <a th:each="sub : ${subcategories}"
+           th:href="@{/kategorie/{slug}(slug=${sub.slug})}"
+           th:text="${sub.name}"
+           class="win95-btn">Podkategoria</a>
+    </div>
+
+    <!-- GŁÓWNY OBSZAR: FILTRY PO LEWEJ + PRODUKTY PO PRAWEJ -->
+    <div style="flex:1; display:flex; gap:8px; overflow:hidden;">
+
+        <!-- PANEL FILTRÓW -->
+        <aside class="sunken-panel" style="width:260px; flex-shrink:0; padding:8px; overflow-y:auto;">
+            <form id="filter-form"
+                  th:action="@{/kategorie/{slug}(slug=${category.slug})}"
+                  method="get"
+                  class="win95-form">
+
+                <div class="form-row">
+                    <label for="manufacturerId"><strong>Producent:</strong></label>
+                    <select id="manufacturerId" name="manufacturerId" class="win95-input" style="width:100%;">
+                        <option value="">-- Wszyscy --</option>
+                        <option th:each="m : ${manufacturers}"
+                                th:value="${m.id}"
+                                th:text="${m.name}"
+                                th:selected="${param.manufacturerId != null and param.manufacturerId[0] == #strings.toString(m.id)}">
+                            Producent
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-row" style="min-width:0;">
+                        <label for="minPrice"><strong>Cena od:</strong></label>
+                        <input id="minPrice"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               name="minPrice"
+                               class="win95-input"
+                               style="width:100%; min-width:0;"
+                               placeholder="0"
+                               th:value="${param.minPrice != null ? param.minPrice[0] : ''}">
+                    </div>
+                    <div class="form-row" style="min-width:0;">
+                        <label for="maxPrice"><strong>Cena do:</strong></label>
+                        <input id="maxPrice"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               name="maxPrice"
+                               class="win95-input"
+                               style="width:100%; min-width:0;"
+                               placeholder="9999"
+                               th:value="${param.maxPrice != null ? param.maxPrice[0] : ''}">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="sort"><strong>Sortowanie:</strong></label>
+                    <select id="sort" name="sort" class="win95-input" style="width:100%;">
+                        <option value="name,asc"
+                                th:selected="${param.sort == null or param.sort[0] == 'name,asc'}">Nazwa A-Z</option>
+                        <option value="name,desc"
+                                th:selected="${param.sort != null and param.sort[0] == 'name,desc'}">Nazwa Z-A</option>
+                        <option value="price,asc"
+                                th:selected="${param.sort != null and param.sort[0] == 'price,asc'}">Cena rosnąco</option>
+                        <option value="price,desc"
+                                th:selected="${param.sort != null and param.sort[0] == 'price,desc'}">Cena malejąco</option>
+                    </select>
+                </div>
+
+                <!-- DYNAMICZNE ATRYBUTY KATEGORII (CHECKBOXY MULTI-SELECT) -->
+                <div th:if="${!#lists.isEmpty(filterableAttributes)}">
+                    <hr class="win95-hr">
+                    <strong>Filtry atrybutów:</strong>
+
+                    <fieldset th:each="attr : ${filterableAttributes}"
+                              style="border:1px solid var(--win-dark); padding:6px 8px; margin:8px 0 0 0;">
+                        <legend style="font-weight:bold; padding:0 4px;">
+                            <span th:text="${attr.name}">Atrybut</span>
+                            <span th:if="${attr.unit != null and !#strings.isEmpty(attr.unit)}"
+                                  th:text="'(' + ${attr.unit} + ')'"
+                                  style="font-weight:normal; color:#444;"></span>
+                        </legend>
+
+                        <div style="display:flex; flex-direction:column; gap:4px; max-height:160px; overflow-y:auto;">
+                            <label th:each="opt, stat : ${attr.options}"
+                                   th:with="paramKey=${'attr_' + attr.id}"
+                                   style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                <input type="checkbox"
+                                       th:id="${paramKey + '_' + stat.index}"
+                                       th:name="${paramKey}"
+                                       th:value="${opt.value}"
+                                       th:checked="${selectedAttributes != null and selectedAttributes[attr.id] != null and selectedAttributes[attr.id].contains(opt.value)}">
+                                <span th:text="${opt.label}">Wartość</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="form-actions" style="justify-content:flex-start;">
+                    <button type="submit" class="win95-btn primary-btn">Filtruj</button>
+                    <a th:href="@{/kategorie/{slug}(slug=${category.slug})}" class="win95-btn">Resetuj</a>
+                </div>
+            </form>
+        </aside>
+
+        <!-- LISTA PRODUKTÓW + PAGINACJA -->
+        <div class="sunken-panel catalog-scroll-area" style="flex:1;">
+
+            <div th:if="${products.empty}" class="alert-box">
+                Brak produktów spełniających wybrane kryteria w tej kategorii.
+            </div>
+
+            <div th:if="${!products.empty}" class="product-grid">
+                <article th:each="product : ${products.content}" class="product-card">
+                    <div>
+                        <span class="product-badge" th:text="${product.status}">ACTIVE</span>
+                        <h4 class="product-title" th:text="${product.name}">Nazwa produktu</h4>
+                        <p class="product-spec" th:text="${product.shortDescription}">Krótki opis</p>
+                        <p class="product-spec" style="margin-top:4px; color:#444;">
+                            Slug: <code th:text="${product.slug}">slug</code><br>
+                            Stan: <strong th:text="${product.stockQuantity}">0</strong> szt.
+                            | CatID: <span th:text="${product.categoryId}">0</span>
+                            | ProdID: <span th:text="${product.manufacturerId}">0</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div class="product-price"
+                             th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                            0,00 PLN
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- PAGINACJA (wysyła formularz filtrów z nowym numerem strony) -->
+            <div th:if="${products.totalPages > 1}"
+                 style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:14px;">
+                <button type="submit"
+                        form="filter-form"
+                        name="page"
+                        th:value="${products.number - 1}"
+                        th:disabled="${!products.hasPrevious()}"
+                        class="win95-btn">← Poprzednia</button>
+
+                <span>
+                    Strona <strong th:text="${products.number + 1}">1</strong>
+                    z <strong th:text="${products.totalPages}">1</strong>
+                </span>
+
+                <button type="submit"
+                        form="filter-form"
+                        name="page"
+                        th:value="${products.number + 1}"
+                        th:disabled="${!products.hasNext()}"
+                        class="win95-btn">Następna →</button>
+            </div>
+
+            <!-- SEKCJA POMOCNICZA DO DEBUGOWANIA MODELU -->
+            <details style="margin-top:16px;">
+                <summary style="cursor:pointer; font-weight:bold;">Podgląd danych z kontrolera (debug)</summary>
+                <div style="margin-top:6px; font-size:11px; line-height:1.5;">
+                    <div><strong>category:</strong> <span th:text="${category}"></span></div>
+                    <div><strong>subcategories count:</strong> <span th:text="${#lists.size(subcategories)}"></span></div>
+                    <div><strong>manufacturers count:</strong> <span th:text="${#lists.size(manufacturers)}"></span></div>
+                    <div><strong>filterableAttributes count:</strong> <span th:text="${#lists.size(filterableAttributes)}"></span></div>
+                    <div><strong>selectedAttributes:</strong> <span th:text="${selectedAttributes}"></span></div>
+                    <div><strong>products page:</strong>
+                        <span th:text="'size=' + ${products.size} + ', number=' + ${products.number} + ', totalElements=' + ${products.totalElements}"></span>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

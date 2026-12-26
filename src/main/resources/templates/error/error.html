@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Błąd 404 — Nie znaleziono', 'http://kakuteshop.pl/404', ~{::section})}">
+<body>
+<section class="auth-page-view">
+    <div class="sunken-panel auth-card-wrapper">
+        <div class="win95-dialog-box">
+            <div class="dialog-header">
+                <svg viewBox="0 0 32 32" width="32" height="32" style="flex-shrink:0;">
+                    <circle cx="16" cy="16" r="14" fill="#cc0000" stroke="#000" stroke-width="2"/>
+                    <line x1="10" y1="10" x2="22" y2="22" stroke="#fff" stroke-width="3"/>
+                    <line x1="22" y1="10" x2="10" y2="22" stroke="#fff" stroke-width="3"/>
+                </svg>
+                <div>
+                    <h2>Błąd 404 — Nie znaleziono zasobu</h2>
+                    <p>Żądana strona, kategoria lub produkt nie istnieje albo nie jest już dostępny.</p>
+                </div>
+            </div>
+
+            <div class="alert-box alert-error">
+                <div th:if="${path != null}">
+                    <strong>Adres:</strong> <code th:text="${path}">/nieznany</code>
+                </div>
+                <div th:if="${message != null and !#strings.isEmpty(message)}" style="margin-top:4px;">
+                    <strong>Szczegóły:</strong> <span th:text="${message}">Nie znaleziono</span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="win95-btn" onclick="history.back()">← Wstecz</button>
+                <a th:href="@{/}" class="win95-btn primary-btn">Strona główna</a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
