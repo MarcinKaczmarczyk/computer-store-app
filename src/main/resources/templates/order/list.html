@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Moje zamówienia', 'http://kakuteshop.pl/zamowienie/moje', ~{::section})}">
+<body>
+<section class="catalog-view">
+
+    <div class="catalog-toolbar">
+        <strong style="font-size:14px; color:var(--win-navy);">📦 Historia Twoich zamówień</strong>
+        <a th:href="@{/}" class="win95-btn">← Powrót do sklepu</a>
+    </div>
+
+    <div class="sunken-panel catalog-scroll-area">
+
+        <div th:if="${#lists.isEmpty(orders)}" class="win95-dialog-box" style="margin:24px auto; text-align:center;">
+            <h2 style="margin-top:0; color:var(--win-navy);">Nie masz jeszcze żadnych zamówień</h2>
+            <p>Gdy złożysz zamówienie jako zalogowany użytkownik, pojawi się ono na tej liście.</p>
+            <a th:href="@{/}" class="win95-btn primary-btn">Przeglądaj produkty</a>
+        </div>
+
+        <table th:if="${!#lists.isEmpty(orders)}" class="win95-table">
+            <thead>
+            <tr>
+                <th>Numer zamówienia</th>
+                <th style="width:160px;">Data złożenia</th>
+                <th style="width:160px;">Status</th>
+                <th style="width:150px;">Kwota całkowita</th>
+                <th style="width:110px;">Akcja</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${orders}">
+                <td><strong th:text="${o.orderNumber}">KAK-20261227-ABC123</strong></td>
+                <td th:text="${#temporals.format(o.placedAt, 'dd.MM.yyyy HH:mm')}">27.12.2026 17:00</td>
+                <td>
+                    <span class="status-badge"
+                          th:classappend="${o.status.name() == 'PAID' or o.status.name() == 'DELIVERED'} ? ' status-paid'
+                                        : (${o.status.name() == 'CANCELLED' or o.status.name() == 'RETURNED'} ? ' status-cancelled' : ' status-awaiting')"
+                          th:text="${o.status}">NEW</span>
+                </td>
+                <td>
+                    <strong th:text="${#numbers.formatDecimal(o.totalAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                        0,00 PLN
+                    </strong>
+                </td>
+                <td>
+                    <a th:href="@{/zamowienie/{nr}(nr=${o.orderNumber})}" class="win95-btn btn-xs primary-btn">
+                        Szczegóły
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

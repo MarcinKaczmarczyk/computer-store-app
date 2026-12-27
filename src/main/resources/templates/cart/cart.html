@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Koszyk zakupowy', 'http://kakuteshop.pl/koszyk', ~{::section})}">
+<body>
+<section class="catalog-view">
+
+    <div class="catalog-toolbar">
+        <strong style="font-size:14px; color:var(--win-navy);">🛒 Twój koszyk zakupowy</strong>
+        <a th:href="@{/}" class="win95-btn">← Kontynuuj zakupy</a>
+    </div>
+
+    <div class="sunken-panel catalog-scroll-area">
+
+        <div th:if="${message}" class="alert-box alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert-box alert-error" th:text="${error}"></div>
+
+        <!-- PUSTY KOSZYK -->
+        <div th:if="${cart.empty}" class="win95-dialog-box" style="margin:24px auto; text-align:center;">
+            <h2 style="margin-top:0; color:var(--win-navy);">Twój koszyk jest pusty</h2>
+            <p>Dodaj produkty z katalogu, aby złożyć zamówienie.</p>
+            <a th:href="@{/}" class="win95-btn primary-btn">Przejdź do katalogu</a>
+        </div>
+
+        <!-- LISTA POZYCJI W KOSZYKU -->
+        <div th:if="${!cart.empty}">
+            <table class="win95-table">
+                <thead>
+                <tr>
+                    <th>Produkt</th>
+                    <th style="width:130px;">Cena jedn.</th>
+                    <th style="width:180px;">Ilość</th>
+                    <th style="width:140px;">Wartość</th>
+                    <th style="width:90px;">Akcja</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${cart.items}">
+                    <td>
+                        <a th:href="@{/produkty/{slug}(slug=${item.productSlug})}"
+                           th:text="${item.productName}"
+                           style="font-weight:bold; color:var(--win-navy); text-decoration:none;">
+                            Nazwa produktu
+                        </a>
+                        <div style="font-size:11px; color:#555;"
+                             th:text="'Dostępne w magazynie: ' + ${item.availableStock} + ' szt.'"></div>
+                    </td>
+
+                    <td th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                        0,00 PLN
+                    </td>
+
+                    <td>
+                        <form th:action="@{/koszyk/aktualizuj}" method="post" style="display:flex; gap:4px; align-items:center;">
+                            <input type="hidden" name="productId" th:value="${item.productId}">
+                            <input type="number"
+                                   name="quantity"
+                                   min="1"
+                                   th:max="${item.availableStock}"
+                                   th:value="${item.quantity}"
+                                   class="win95-input qty-input">
+                            <button type="submit" class="win95-btn btn-xs">Zmień</button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <strong th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                            0,00 PLN
+                        </strong>
+                    </td>
+
+                    <td>
+                        <form th:action="@{/koszyk/usun}" method="post" class="inline-form">
+                            <input type="hidden" name="productId" th:value="${item.productId}">
+                            <button type="submit" class="win95-btn btn-xs btn-danger">Usuń</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <!-- PODSUMOWANIE KOSZYKA -->
+            <div class="win95-dialog-box"
+                 style="max-width:none; margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                <div>
+                    <div>Liczba produktów: <strong th:text="${cart.totalItems}">0</strong> szt.</div>
+                    <div style="font-size:15px; margin-top:4px;">
+                        Suma produktów:
+                        <strong style="color:var(--win-navy);"
+                                th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                            0,00 PLN
+                        </strong>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <form th:action="@{/koszyk/wyczysc}" method="post" class="inline-form">
+                        <button type="submit" class="win95-btn">Wyczyść koszyk</button>
+                    </form>
+                    <a th:href="@{/zamowienie/kasa}" class="win95-btn primary-btn">Przejdź do kasy →</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+</body>
+</html>

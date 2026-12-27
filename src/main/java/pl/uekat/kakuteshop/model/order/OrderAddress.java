@@ -32,6 +32,31 @@ public class OrderAddress extends BaseEntity {
     protected OrderAddress() {
     }
 
+    public static OrderAddress create(Order order,
+                                      OrderAddressType type,
+                                      String recipientName,
+                                      String street,
+                                      String buildingNumber,
+                                      String apartmentNumber,
+                                      String postalCode,
+                                      String city,
+                                      String countryCode,
+                                      String phoneNumber) {
+        OrderAddress address = new OrderAddress();
+        address.order = order;
+        address.type = type;
+        address.recipientName = recipientName;
+        address.street = street;
+        address.buildingNumber = buildingNumber;
+        address.apartmentNumber = apartmentNumber;
+        address.postalCode = postalCode;
+        address.city = city;
+        address.countryCode = countryCode;
+        address.phoneNumber = phoneNumber;
+        return address;
+    }
+
+
     public Order getOrder() {
         return order;
     }

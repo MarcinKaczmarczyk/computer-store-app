@@ -5,6 +5,9 @@
 <body>
 <section class="catalog-view">
 
+    <div th:if="${message}" class="alert-box alert-success" style="margin-bottom:0;" th:text="${message}"></div>
+    <div th:if="${error}" class="alert-box alert-error" style="margin-bottom:0;" th:text="${error}"></div>
+
     <!-- PASEK WYSZUKIWANIA I SORTOWANIA -->
     <div class="catalog-toolbar">
         <form id="search-form"
@@ -57,7 +60,16 @@
         <div th:if="${!products.empty}" class="product-grid">
             <article th:each="product : ${products.content}" class="product-card">
                 <div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-bottom:4px;">
+                    <a th:href="@{/produkty/{slug}(slug=${product.slug})}" class="product-thumb-img" style="text-decoration:none;">
+                        <img th:if="${primaryImages != null and primaryImages[product.id] != null}"
+                             th:src="${primaryImages[product.id]}"
+                             th:alt="${product.name}"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                        <span class="product-thumb-fallback"
+                              th:style="${primaryImages != null and primaryImages[product.id] != null} ? 'display:none;' : ''">🖥️</span>
+                    </a>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-top:6px;">
                         <span class="product-badge" th:text="${product.manufacturerName}">Producent</span>
                         <a th:href="@{/kategorie/{slug}(slug=${product.categorySlug})}"
                            class="win95-btn btn-xs"
@@ -66,33 +78,40 @@
 
                     <h4 class="product-title">
                         <a th:href="@{/produkty/{slug}(slug=${product.slug})}"
-                           th:text="${product.name}"
-                           style="color:var(--win-navy); text-decoration:none;">Nazwa produktu</a>
+                           th:text="${product.name}">Nazwa produktu</a>
                     </h4>
 
                     <p class="product-spec" th:text="${product.shortDescription}">Krótki opis</p>
-
-                    <p class="product-spec" style="margin-top:4px; color:#444;">
-                        Stan: <strong th:text="${product.stockQuantity}">0</strong> szt.
-                    </p>
                 </div>
 
                 <div>
-                    <div class="product-price"
-                         th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
-                        0,00 PLN
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                        <div class="product-price" style="margin:0;"
+                             th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                            0,00 PLN
+                        </div>
+                        <small th:if="${product.stockQuantity > 0}" style="color:#006400;"
+                               th:text="'Stan: ' + ${product.stockQuantity} + ' szt.'"></small>
+                        <small th:if="${product.stockQuantity <= 0}" style="color:#aa0000;">Brak</small>
                     </div>
+
                     <div class="product-actions">
-                        <a th:href="@{/produkty/{slug}(slug=${product.slug})}"
-                           class="win95-btn primary-btn">Zobacz produkt</a>
+                        <a th:href="@{/produkty/{slug}(slug=${product.slug})}" class="win95-btn">Szczegóły</a>
+                        <form th:action="@{/koszyk/dodaj}" method="post">
+                            <input type="hidden" name="productId" th:value="${product.id}">
+                            <input type="hidden" name="quantity" value="1">
+                            <input type="hidden" name="returnUrl" th:value="@{/szukaj(q=${query})}">
+                            <button type="submit"
+                                    class="win95-btn primary-btn"
+                                    th:disabled="${product.stockQuantity <= 0}">+ Koszyk</button>
+                        </form>
                     </div>
                 </div>
             </article>
         </div>
 
         <!-- PAGINACJA -->
-        <div th:if="${products.totalPages > 1}"
-             style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:14px;">
+        <div th:if="${products.totalPages > 1}" class="pagination-bar">
             <button type="submit"
                     form="search-form"
                     name="page"
@@ -112,18 +131,6 @@
                     th:disabled="${!products.hasNext()}"
                     class="win95-btn">Następna →</button>
         </div>
-
-        <!-- DEBUG MODELU -->
-        <details style="margin-top:16px;">
-            <summary style="cursor:pointer; font-weight:bold;">Podgląd danych z kontrolera (debug)</summary>
-            <div style="margin-top:6px; font-size:11px; line-height:1.5;">
-                <div><strong>query:</strong> <span th:text="${query}"></span></div>
-                <div><strong>products page:</strong>
-                    <span th:text="'size=' + ${products.size} + ', number=' + ${products.number} + ', totalElements=' + ${products.totalElements}"></span>
-                </div>
-            </div>
-        </details>
-
     </div>
 </section>
 </body>

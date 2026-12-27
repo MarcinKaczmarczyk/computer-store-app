@@ -102,7 +102,7 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ProductDto> findFilteredProducts(Collection<Long> categoryIds,
+    public Page<ProductSearchItemDto> findFilteredProducts(Collection<Long> categoryIds,
                                                  Long manufacturerId,
                                                  BigDecimal minPrice,
                                                  BigDecimal maxPrice,
@@ -138,7 +138,7 @@ public class ProductService {
 
         Specification<Product> combinedSpec = Specification.allOf(specs);
         return productRepository.findAll(combinedSpec, safePageable)
-                .map(this::toDto);
+                .map(this::toSearchItemDto);
     }
 
     public Map<Long, Set<String>> extractAllowedAttributeFilters(List<AttributeFilterDto> filterableAttributes,
@@ -220,5 +220,27 @@ public class ProductService {
                 product.getManufacturer().getId(),
                 product.getManufacturer().getName()
         );
+    }
+    @Transactional(readOnly = true)
+    public Page<ProductSearchItemDto> getActiveProducts(Pageable pageable) {
+        Pageable safePageable = sanitizePageable(pageable);
+        Specification<Product> spec = Specification.allOf(
+                ProductSpecifications.isActive(),
+                ProductSpecifications.hasActiveCategory()
+        );
+        return productRepository.findAll(spec, safePageable)
+                .map(this::toSearchItemDto);
+    }
+
+    @Transactional(readOnly = true)
+    public Map<Long, String> getPrimaryImageUrls(Collection<Long> productIds) {
+        if (productIds == null || productIds.isEmpty()) {
+            return Map.of();
+        }
+        Map<Long, String> result = new HashMap<>();
+        for (ProductPrimaryImageView row : productImageRepository.findImagesByProductIds(productIds)) {
+            result.putIfAbsent(row.productId(), row.url());
+        }
+        return result;
     }
 }

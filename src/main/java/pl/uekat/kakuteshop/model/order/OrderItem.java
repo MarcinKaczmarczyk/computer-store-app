@@ -31,6 +31,20 @@ public class OrderItem extends BaseEntity {
     protected OrderItem() {
     }
 
+    public static OrderItem create(Order order, Product product, int quantity) {
+        OrderItem item = new OrderItem();
+        item.order = order;
+        item.product = product;
+        item.productName = product.getName();
+        item.setQuantity(quantity);
+        item.unitPrice = product.getPrice();
+        item.vatRate = product.getVatRate();
+        item.discountAmount = BigDecimal.ZERO;
+        item.totalAmount = product.getPrice().multiply(BigDecimal.valueOf(quantity));
+        return item;
+    }
+
+
     public Order getOrder() {
         return order;
     }

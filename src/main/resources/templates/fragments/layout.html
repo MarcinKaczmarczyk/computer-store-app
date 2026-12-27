@@ -12,7 +12,7 @@
 <body>
 
 <main id="desktop">
-    <!-- IKONY PULPITU (zawsze widoczne po lewej stronie) -->
+    <!-- IKONY PULPITU -->
     <nav class="desktop-icons" aria-label="Ikony pulpitu">
         <a th:href="@{/}" class="desktop-icon">
             <svg viewBox="0 0 32 32" class="icon-svg">
@@ -27,7 +27,16 @@
             <span>Katalog Sprzętu</span>
         </a>
 
-        <button type="button" class="desktop-icon" data-open-modal="modal-cart">
+        <a th:href="@{/szukaj}" class="desktop-icon">
+            <svg viewBox="0 0 32 32" class="icon-svg">
+                <circle cx="13" cy="13" r="8" fill="#e6ffff" stroke="#000" stroke-width="2"/>
+                <line x1="19" y1="19" x2="28" y2="28" stroke="#ffd700" stroke-width="4"/>
+                <line x1="19" y1="19" x2="28" y2="28" stroke="#000" stroke-width="1.5"/>
+            </svg>
+            <span>Wyszukiwarka</span>
+        </a>
+
+        <a th:href="@{/koszyk}" class="desktop-icon">
             <svg viewBox="0 0 32 32" class="icon-svg">
                 <path d="M3 6h4l3 14h15l3-10H8" fill="none" stroke="#fff" stroke-width="2.5"/>
                 <polygon points="8,10 27,10 24.5,19 10,19" fill="#c0c0c0" stroke="#000" stroke-width="1.2"/>
@@ -36,10 +45,19 @@
                 <circle cx="12" cy="24.5" r="2.8" fill="#ffff00" stroke="#000" stroke-width="1.5"/>
                 <circle cx="22" cy="24.5" r="2.8" fill="#ffff00" stroke="#000" stroke-width="1.5"/>
             </svg>
-            <span>Koszyk (<span id="desktop-cart-count">0</span>)</span>
-        </button>
+            <span>Koszyk (<span th:text="${cartItemCount ?: 0}">0</span>)</span>
+        </a>
 
-        <a th:href="@{/login}" class="desktop-icon">
+        <a th:href="@{/zamowienie/moje}" sec:authorize="isAuthenticated()" class="desktop-icon">
+            <svg viewBox="0 0 32 32" class="icon-svg">
+                <polygon points="4,10 16,4 28,10 28,24 16,29 4,24" fill="#d2a679" stroke="#000" stroke-width="1.5"/>
+                <polyline points="4,10 16,16 28,10" fill="none" stroke="#000" stroke-width="1.5"/>
+                <line x1="16" y1="16" x2="16" y2="29" stroke="#000" stroke-width="1.5"/>
+            </svg>
+            <span>Zamówienia</span>
+        </a>
+
+        <a th:href="@{/login}" sec:authorize="isAnonymous()" class="desktop-icon">
             <svg viewBox="0 0 32 32" class="icon-svg">
                 <circle cx="13" cy="10" r="5" fill="#ffcc99" stroke="#000" stroke-width="1.5"/>
                 <path d="M5 24c0-5 3.5-8 8-8s8 3 8 8" fill="#000080" stroke="#000" stroke-width="1.5"/>
@@ -50,7 +68,7 @@
             <span>Logowanie</span>
         </a>
 
-        <a th:href="@{/register}" class="desktop-icon">
+        <a th:href="@{/register}" sec:authorize="isAnonymous()" class="desktop-icon">
             <svg viewBox="0 0 32 32" class="icon-svg">
                 <rect x="5" y="3" width="19" height="25" fill="#fff" stroke="#000" stroke-width="1.5"/>
                 <line x1="9" y1="9" x2="20" y2="9" stroke="#000080" stroke-width="2"/>
@@ -73,7 +91,7 @@
         </button>
     </nav>
 
-    <!-- STATYCZNE OKNO PRZEGLĄDARKI (bez minimalizacji, maksymalizacji i przesuwania) -->
+    <!-- STATYCZNE OKNO PRZEGLĄDARKI -->
     <section id="browser-window" class="win95-window browser-static">
         <div class="title-bar">
             <div class="title-bar-text">
@@ -83,9 +101,10 @@
         </div>
 
         <div class="menu-bar">
-            <a th:href="@{/}"><u>P</u>lik</a>
-            <a th:href="@{/}"><u>W</u>idok</a>
-            <button type="button" class="menu-link-btn" data-open-modal="modal-cart"><u>K</u>oszyk</button>
+            <a th:href="@{/}"><u>K</u>atalog</a>
+            <a th:href="@{/szukaj}"><u>S</u>zukaj</a>
+            <a th:href="@{/koszyk}"><u>K</u>oszyk</a>
+            <a th:href="@{/zamowienie/moje}" sec:authorize="isAuthenticated()"><u>Z</u>amówienia</a>
             <button type="button" class="menu-link-btn" data-open-modal="modal-readme">P<u>o</u>moc</button>
 
             <div class="menu-user-status">
@@ -96,7 +115,7 @@
                     </form>
                 </span>
                 <span sec:authorize="isAnonymous()">
-                    Status: <strong>Niezalogowany</strong>
+                    Status: <strong>Gość (niezalogowany)</strong>
                 </span>
             </div>
         </div>
@@ -106,11 +125,13 @@
             <button type="button" class="win95-btn" onclick="history.forward()">Dalej →</button>
             <button type="button" class="win95-btn" onclick="location.reload()">Odśwież</button>
             <a th:href="@{/}" class="win95-btn">Strona główna</a>
+            <a th:href="@{/szukaj}" class="win95-btn">🔍 Szukaj</a>
+            <a th:href="@{/zamowienie/moje}" class="win95-btn" sec:authorize="isAuthenticated()">📦 Moje zamówienia</a>
             <a th:href="@{/login}" class="win95-btn" sec:authorize="isAnonymous()">Logowanie</a>
             <a th:href="@{/register}" class="win95-btn" sec:authorize="isAnonymous()">Rejestracja</a>
-            <button type="button" class="win95-btn nav-cart-btn" data-open-modal="modal-cart">
-                🛒 Koszyk (<span id="toolbar-cart-count">0</span>)
-            </button>
+            <a th:href="@{/koszyk}" class="win95-btn nav-cart-btn">
+                🛒 Koszyk (<span th:text="${cartItemCount ?: 0}">0</span>)
+            </a>
         </div>
 
         <div class="address-bar">
@@ -127,45 +148,6 @@
         </div>
     </section>
 
-    <!-- OKNO MODALNE: KOSZYK -->
-    <div id="modal-cart" class="modal-backdrop hidden">
-        <section class="win95-window modal-dialog">
-            <div class="title-bar">
-                <div class="title-bar-text">Twój Koszyk — KakuteShop 95</div>
-                <div class="title-bar-controls">
-                    <button type="button" class="win-btn" data-close-modal="modal-cart">✕</button>
-                </div>
-            </div>
-            <div class="window-body cart-body">
-                <div id="cart-items" class="sunken-panel cart-list"></div>
-                <div class="cart-summary">
-                    <div class="cart-total-box">
-                        <span>Suma całkowita:</span>
-                        <strong id="cart-total">0,00 PLN</strong>
-                    </div>
-                    <div class="cart-actions">
-                        <button type="button" id="clear-cart-btn" class="win95-btn">Wyczyść</button>
-                        <button type="button" id="checkout-btn" class="win95-btn primary-btn">Zamów teraz</button>
-                        <button type="button" class="win95-btn" data-close-modal="modal-cart">Zamknij</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- OKNO MODALNE: SZCZEGÓŁY PRODUKTU -->
-    <div id="modal-details" class="modal-backdrop hidden">
-        <section class="win95-window modal-dialog">
-            <div class="title-bar">
-                <div class="title-bar-text" id="details-title">Właściwości podzespołu</div>
-                <div class="title-bar-controls">
-                    <button type="button" class="win-btn" data-close-modal="modal-details">✕</button>
-                </div>
-            </div>
-            <div class="window-body" id="details-content"></div>
-        </section>
-    </div>
-
     <!-- OKNO MODALNE: README -->
     <div id="modal-readme" class="modal-backdrop hidden">
         <section class="win95-window modal-dialog">
@@ -178,8 +160,8 @@
             <div class="window-body">
                 <div class="sunken-panel readme-box">
                     <p><strong>KakuteShop 95 — Sklep Komputerowy</strong></p>
-                    <p>Aplikacja internetowa oparta o Spring Boot 4.2, Java 21, Spring Security oraz Thymeleaf.</p>
-                    <p>Nawiguj po sklepie korzystając z ikon pulpitu, paska przeglądarki lub menu Start.</p>
+                    <p>Aplikacja internetowa oparta o Spring Boot 4.2, Java 21, Spring Data JPA, Spring Security oraz Thymeleaf.</p>
+                    <p>Wszystkie produkty, kategorie, koszyk, zamówienia oraz symulowane płatności są zapisywane w bazie danych.</p>
                 </div>
                 <div class="form-actions">
                     <button type="button" class="win95-btn primary-btn" data-close-modal="modal-readme">OK</button>
@@ -196,7 +178,18 @@
     </div>
     <ul class="start-list">
         <li><a th:href="@{/}">🖥️ Katalog Sprzętu</a></li>
-        <li><button type="button" data-open-modal="modal-cart">🛒 Koszyk Zakupowy</button></li>
+        <li><a th:href="@{/szukaj}">🔍 Wyszukiwarka</a></li>
+        <li><a th:href="@{/koszyk}">🛒 Koszyk (<span th:text="${cartItemCount ?: 0}">0</span>)</a></li>
+        <li sec:authorize="isAuthenticated()"><a th:href="@{/zamowienie/moje}">📦 Moje zamówienia</a></li>
+
+        <th:block th:if="${rootCategories != null and !#lists.isEmpty(rootCategories)}">
+            <li class="start-separator"></li>
+            <li th:each="cat : ${rootCategories}">
+                <a th:href="@{/kategorie/{slug}(slug=${cat.slug})}" th:text="'📁 ' + ${cat.name}">Kategoria</a>
+            </li>
+        </th:block>
+
+        <li class="start-separator"></li>
         <li sec:authorize="isAnonymous()"><a th:href="@{/login}">🔑 Zaloguj się</a></li>
         <li sec:authorize="isAnonymous()"><a th:href="@{/register}">📝 Rejestracja konta</a></li>
         <li><button type="button" data-open-modal="modal-readme">📄 ReadMe.txt</button></li>
@@ -228,7 +221,9 @@
     </div>
 
     <div class="systray">
-        <button type="button" class="systray-btn" data-open-modal="modal-cart" title="Otwórz koszyk">🛒</button>
+        <a th:href="@{/koszyk}" class="systray-btn" style="text-decoration:none; color:inherit;" title="Otwórz koszyk">
+            🛒 <span th:text="${cartItemCount ?: 0}">0</span>
+        </a>
         <span id="clock">12:00</span>
     </div>
 </footer>

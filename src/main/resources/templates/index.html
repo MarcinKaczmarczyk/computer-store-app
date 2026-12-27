@@ -4,22 +4,121 @@
       th:replace="~{fragments/layout :: layout('Katalog Sprzętu', 'http://kakuteshop.pl/', ~{::section})}">
 <body>
 <section class="catalog-view">
+
+    <div th:if="${message}" class="alert-box alert-success" style="margin-bottom:0;" th:text="${message}"></div>
+    <div th:if="${error}" class="alert-box alert-error" style="margin-bottom:0;" th:text="${error}"></div>
+
+    <!-- PASEK KATEGORII I WYSZUKIWARKI -->
     <div class="catalog-toolbar">
-        <div class="filter-group" id="category-filters">
-            <button type="button" class="win95-btn active" data-category="ALL">Wszystkie</button>
-            <button type="button" class="win95-btn" data-category="CPU">Procesory</button>
-            <button type="button" class="win95-btn" data-category="GPU">Karty Graficzne</button>
-            <button type="button" class="win95-btn" data-category="RAM">Pamięć RAM</button>
-            <button type="button" class="win95-btn" data-category="STORAGE">Dyski i Napędy</button>
+        <div class="filter-group">
+            <a th:href="@{/}" class="win95-btn active">Wszystkie</a>
+            <a th:each="cat : ${rootCategories}"
+               th:href="@{/kategorie/{slug}(slug=${cat.slug})}"
+               th:text="${cat.name}"
+               class="win95-btn">Kategoria</a>
         </div>
-        <div class="search-group">
-            <label for="search-input">Szukaj:</label>
-            <input type="text" id="search-input" class="win95-input" placeholder="np. Pentium, Ryzen, Voodoo...">
-        </div>
+
+        <form th:action="@{/szukaj}" method="get" class="search-group">
+            <label for="home-search-input">Szukaj:</label>
+            <input type="text"
+                   id="home-search-input"
+                   name="q"
+                   class="win95-input"
+                   placeholder="np. RTX, Lenovo, SSD...">
+            <button type="submit" class="win95-btn primary-btn">Szukaj</button>
+        </form>
     </div>
 
+    <!-- PASEK SORTOWANIA I LICZNIKA -->
+    <div class="catalog-toolbar" style="font-size:11px;">
+        <div>
+            Dostępnych produktów w katalogu: <strong th:text="${products.totalElements}">0</strong>
+        </div>
+        <form th:action="@{/}" method="get" class="search-group">
+            <label for="home-sort">Sortowanie:</label>
+            <select id="home-sort" name="sort" class="win95-input" onchange="this.form.submit()">
+                <option value="name,asc" th:selected="${param.sort == null or param.sort[0] == 'name,asc'}">Nazwa A-Z</option>
+                <option value="name,desc" th:selected="${param.sort != null and param.sort[0] == 'name,desc'}">Nazwa Z-A</option>
+                <option value="price,asc" th:selected="${param.sort != null and param.sort[0] == 'price,asc'}">Cena rosnąco</option>
+                <option value="price,desc" th:selected="${param.sort != null and param.sort[0] == 'price,desc'}">Cena malejąco</option>
+            </select>
+        </form>
+    </div>
+
+    <!-- SIATKA PRODUKTÓW Z BAZY -->
     <div class="sunken-panel catalog-scroll-area">
-        <div id="product-grid" class="product-grid"></div>
+        <div th:if="${products.empty}" class="alert-box">
+            Brak aktywnych produktów w bazie danych.
+        </div>
+
+        <div th:if="${!products.empty}" class="product-grid">
+            <article th:each="product : ${products.content}" class="product-card">
+                <div>
+                    <a th:href="@{/produkty/{slug}(slug=${product.slug})}" class="product-thumb-img" style="text-decoration:none;">
+                        <img th:if="${primaryImages != null and primaryImages[product.id] != null}"
+                             th:src="${primaryImages[product.id]}"
+                             th:alt="${product.name}"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                        <span class="product-thumb-fallback"
+                              th:style="${primaryImages != null and primaryImages[product.id] != null} ? 'display:none;' : ''">🖥️</span>
+                    </a>
+
+                    <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                        <span class="product-badge" th:text="${product.manufacturerName}">Producent</span>
+                        <a th:href="@{/kategorie/{slug}(slug=${product.categorySlug})}"
+                           class="win95-btn btn-xs"
+                           th:text="${product.categoryName}">Kategoria</a>
+                    </div>
+
+                    <h4 class="product-title">
+                        <a th:href="@{/produkty/{slug}(slug=${product.slug})}" th:text="${product.name}">Nazwa produktu</a>
+                    </h4>
+                    <p class="product-spec" th:text="${product.shortDescription}">Krótki opis</p>
+                </div>
+
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                        <div class="product-price" style="margin:0;"
+                             th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                            0,00 PLN
+                        </div>
+                        <small th:if="${product.stockQuantity > 0}" style="color:#006400;"
+                               th:text="'Stan: ' + ${product.stockQuantity} + ' szt.'"></small>
+                        <small th:if="${product.stockQuantity <= 0}" style="color:#aa0000;">Brak</small>
+                    </div>
+
+                    <div class="product-actions">
+                        <a th:href="@{/produkty/{slug}(slug=${product.slug})}" class="win95-btn">Szczegóły</a>
+                        <form th:action="@{/koszyk/dodaj}" method="post">
+                            <input type="hidden" name="productId" th:value="${product.id}">
+                            <input type="hidden" name="quantity" value="1">
+                            <input type="hidden" name="returnUrl" value="/">
+                            <button type="submit"
+                                    class="win95-btn primary-btn"
+                                    th:disabled="${product.stockQuantity <= 0}">+ Koszyk</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- PAGINACJA -->
+        <div th:if="${products.totalPages > 1}" class="pagination-bar">
+            <a th:if="${products.hasPrevious()}"
+               th:href="@{/(page=${products.number - 1}, sort=${param.sort != null ? param.sort[0] : 'name,asc'})}"
+               class="win95-btn">← Poprzednia</a>
+            <button th:if="${!products.hasPrevious()}" type="button" class="win95-btn" disabled>← Poprzednia</button>
+
+            <span>
+                Strona <strong th:text="${products.number + 1}">1</strong>
+                z <strong th:text="${products.totalPages}">1</strong>
+            </span>
+
+            <a th:if="${products.hasNext()}"
+               th:href="@{/(page=${products.number + 1}, sort=${param.sort != null ? param.sort[0] : 'name,asc'})}"
+               class="win95-btn">Następna →</a>
+            <button th:if="${!products.hasNext()}" type="button" class="win95-btn" disabled>Następna →</button>
+        </div>
     </div>
 </section>
 </body>

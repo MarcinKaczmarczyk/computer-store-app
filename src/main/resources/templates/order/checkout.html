@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Kasa i składanie zamówienia', 'http://kakuteshop.pl/zamowienie/kasa', ~{::section})}">
+<body>
+<section class="catalog-view">
+
+    <div class="catalog-toolbar">
+        <strong style="font-size:14px; color:var(--win-navy);">🧾 Składanie zamówienia</strong>
+        <a th:href="@{/koszyk}" class="win95-btn">← Wróć do koszyka</a>
+    </div>
+
+    <div class="sunken-panel catalog-scroll-area">
+
+        <div th:if="${error}" class="alert-box alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/zamowienie/zloz}" th:object="${checkoutRequest}" method="post" class="two-col-layout">
+
+            <!-- LEWA KOLUMNA: DANE KLIENTA, ADRES, DOSTAWA, PŁATNOŚĆ -->
+            <div>
+                <fieldset class="win95-fieldset">
+                    <legend>1. Dane kontaktowe i adres dostawy</legend>
+
+                    <div class="win95-form">
+                        <div class="form-grid-2">
+                            <div class="form-row">
+                                <label for="customerEmail">Adres e-mail *</label>
+                                <input id="customerEmail" type="email" th:field="*{customerEmail}" class="win95-input" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('customerEmail')}" th:errors="*{customerEmail}"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="phoneNumber">Telefon</label>
+                                <input id="phoneNumber" type="text" th:field="*{phoneNumber}" class="win95-input" placeholder="+48 600 000 000">
+                                <span class="field-error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="recipientName">Imię i nazwisko odbiorcy / firma *</label>
+                            <input id="recipientName" type="text" th:field="*{recipientName}" class="win95-input" required>
+                            <span class="field-error" th:if="${#fields.hasErrors('recipientName')}" th:errors="*{recipientName}"></span>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-row">
+                                <label for="street">Ulica *</label>
+                                <input id="street" type="text" th:field="*{street}" class="win95-input" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('street')}" th:errors="*{street}"></span>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-row">
+                                    <label for="buildingNumber">Nr domu *</label>
+                                    <input id="buildingNumber" type="text" th:field="*{buildingNumber}" class="win95-input" required>
+                                    <span class="field-error" th:if="${#fields.hasErrors('buildingNumber')}" th:errors="*{buildingNumber}"></span>
+                                </div>
+                                <div class="form-row">
+                                    <label for="apartmentNumber">Nr lokalu</label>
+                                    <input id="apartmentNumber" type="text" th:field="*{apartmentNumber}" class="win95-input">
+                                    <span class="field-error" th:if="${#fields.hasErrors('apartmentNumber')}" th:errors="*{apartmentNumber}"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-row">
+                                <label for="postalCode">Kod pocztowy *</label>
+                                <input id="postalCode" type="text" th:field="*{postalCode}" class="win95-input" placeholder="40-001" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="city">Miasto *</label>
+                                <input id="city" type="text" th:field="*{city}" class="win95-input" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="countryCode">Kod kraju (ISO-2) *</label>
+                            <input id="countryCode" type="text" th:field="*{countryCode}" maxlength="2" class="win95-input" style="max-width:90px;" required>
+                            <span class="field-error" th:if="${#fields.hasErrors('countryCode')}" th:errors="*{countryCode}"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win95-fieldset">
+                    <legend>2. Metoda dostawy</legend>
+                    <span class="field-error" th:if="${#fields.hasErrors('deliveryMethodId')}" th:errors="*{deliveryMethodId}"></span>
+
+                    <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+                        <label th:each="dm : ${deliveryMethods}" class="radio-option-card">
+                            <span style="display:flex; align-items:center; gap:8px;">
+                                <input type="radio"
+                                       th:field="*{deliveryMethodId}"
+                                       th:value="${dm.id}"
+                                       th:attr="data-price=${dm.price}">
+                                <span>
+                                    <strong th:text="${dm.name}">Kurier</strong>
+                                    <small th:if="${dm.estimatedDeliveryDays != null}"
+                                           style="display:block; color:#555;"
+                                           th:text="'Szacowany czas dostawy: ' + ${dm.estimatedDeliveryDays} + ' dni rob.'"></small>
+                                </span>
+                            </span>
+                            <strong th:text="${#numbers.formatDecimal(dm.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</strong>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win95-fieldset">
+                    <legend>3. Metoda płatności (symulacja)</legend>
+                    <span class="field-error" th:if="${#fields.hasErrors('paymentProvider')}" th:errors="*{paymentProvider}"></span>
+
+                    <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+                        <label th:each="prov : ${paymentProviders}" class="radio-option-card">
+                            <span style="display:flex; align-items:center; gap:8px;">
+                                <input type="radio" th:field="*{paymentProvider}" th:value="${prov}">
+                                <span th:switch="${prov.name()}">
+                                    <span th:case="'PAYU'">PayU (szybki przelew / BLIK)</span>
+                                    <span th:case="'PRZELEWY24'">Przelewy24</span>
+                                    <span th:case="'STRIPE'">Karta płatnicza (Stripe)</span>
+                                    <span th:case="'BANK_TRANSFER'">Przelew tradycyjny</span>
+                                    <span th:case="'CASH_ON_DELIVERY'">Płatność przy odbiorze</span>
+                                    <span th:case="*" th:text="${prov}">Inna</span>
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win95-fieldset">
+                    <legend>4. Uwagi do zamówienia (opcjonalnie)</legend>
+                    <textarea th:field="*{customerComment}" rows="3" class="win95-input" style="width:100%;"
+                              placeholder="Np. kod do domofonu, godziny odbioru..."></textarea>
+                    <span class="field-error" th:if="${#fields.hasErrors('customerComment')}" th:errors="*{customerComment}"></span>
+                </fieldset>
+            </div>
+
+            <!-- PRAWA KOLUMNA: PODSUMOWANIE KOSZYKA -->
+            <aside class="win95-dialog-box" style="max-width:none;">
+                <h2 style="margin:0 0 10px 0; font-size:14px; color:var(--win-navy);">Podsumowanie zamówienia</h2>
+
+                <div class="sunken-panel" style="padding:8px; max-height:260px; overflow-y:auto; margin-bottom:10px;">
+                    <div th:each="item : ${cart.items}"
+                         style="display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px dotted var(--win-dark);">
+                        <div>
+                            <strong th:text="${item.productName}">Produkt</strong>
+                            <div style="font-size:11px; color:#555;"
+                                 th:text="${item.quantity} + ' × ' + ${#numbers.formatDecimal(item.unitPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'"></div>
+                        </div>
+                        <div style="white-space:nowrap; font-weight:bold;"
+                             th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'"></div>
+                    </div>
+                </div>
+
+                <div id="checkout-totals" th:attr="data-products-total=${cart.totalAmount}">
+                    <div class="summary-row">
+                        <span>Produkty (<span th:text="${cart.totalItems}">0</span> szt.):</span>
+                        <strong th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Dostawa:</span>
+                        <strong id="checkout-delivery-amount">0,00 PLN</strong>
+                    </div>
+                    <div class="summary-row summary-row-total">
+                        <span>Razem do zapłaty:</span>
+                        <span id="checkout-grand-total"
+                              th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</span>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top:14px; justify-content:stretch;">
+                    <button type="submit" class="win95-btn primary-btn" style="width:100%; padding:8px;">
+                        ✓ Zamawiam z obowiązkiem zapłaty
+                    </button>
+                </div>
+            </aside>
+        </form>
+    </div>
+</section>
+</body>
+</html>

@@ -36,3 +36,5 @@ build/
 /kakuteshop.mv.db
 /kakuteshop.lock.db
 /kakuteshop.trace.db
+/kod_aplikacji.txt
+/export.ps1

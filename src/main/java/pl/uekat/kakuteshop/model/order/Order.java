@@ -39,6 +39,31 @@ public class Order extends BaseEntity {
     protected Order() {
     }
 
+    public static Order create(String orderNumber,
+                               User user,
+                               String customerEmail,
+                               DeliveryMethod deliveryMethod,
+                               BigDecimal productsAmount,
+                               BigDecimal deliveryAmount,
+                               BigDecimal discountAmount,
+                               BigDecimal totalAmount,
+                               String customerComment) {
+        Order order = new Order();
+        order.orderNumber = orderNumber;
+        order.user = user;
+        order.customerEmail = customerEmail;
+        order.deliveryMethod = deliveryMethod;
+        order.productsAmount = productsAmount;
+        order.deliveryAmount = deliveryAmount;
+        order.discountAmount = discountAmount != null ? discountAmount : BigDecimal.ZERO;
+        order.totalAmount = totalAmount;
+        order.placedAt = Instant.now();
+        order.customerComment = customerComment;
+        order.status = OrderStatus.NEW;
+        return order;
+    }
+
+
     public String getOrderNumber() {
         return orderNumber;
     }

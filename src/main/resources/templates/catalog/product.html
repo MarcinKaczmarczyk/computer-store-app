@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="pl"
       xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: layout(${product.name}, 'http://kakuteshop.pl/produkty/' +${product.slug}, ~{::section})}">
+      th:replace="~{fragments/layout :: layout(${product.name}, 'http://kakuteshop.pl/produkty/' + ${product.slug}, ~{::section})}">
 <body>
 <section class="catalog-view">
+
+    <div th:if="${message}" class="alert-box alert-success" style="margin-bottom:0;" th:text="${message}"></div>
+    <div th:if="${error}" class="alert-box alert-error" style="margin-bottom:0;" th:text="${error}"></div>
 
     <!-- BREADCRUMBS -->
     <div class="catalog-toolbar">
@@ -38,15 +41,16 @@
                          id="main-product-image"
                          th:src="${images[0].url}"
                          th:alt="${images[0].altText ?: product.name}"
-                         style="max-width:100%; max-height:100%; object-fit:contain;">
-                    <div th:if="${#lists.isEmpty(images)}"
-                         style="text-align:center; color:#555; padding:12px;">
-                        <div style="font-size:28px; margin-bottom:6px;">🖥️</div>
-                        <div>Brak zdjęcia produktu w tabeli <code>product_images</code></div>
+                         style="max-width:100%; max-height:100%; object-fit:contain;"
+                         onerror="this.style.display='none'; document.getElementById('product-img-fallback').style.display='block';">
+                    <div id="product-img-fallback"
+                         th:style="${!#lists.isEmpty(images)} ? 'display:none; text-align:center; color:#555;' : 'text-align:center; color:#555;'">
+                        <div style="font-size:36px; margin-bottom:6px;">🖥️</div>
+                        <div>Brak podglądu zdjęcia</div>
                     </div>
                 </div>
 
-                <!-- MINIATURY (gdy produkt ma więcej niż 1 zdjęcie) -->
+                <!-- MINIATURY -->
                 <div th:if="${#lists.size(images) > 1}"
                      style="display:flex; flex-wrap:wrap; gap:6px;">
                     <button th:each="img : ${images}"
@@ -54,7 +58,7 @@
                             class="win95-btn"
                             style="padding:3px; width:56px; height:56px;"
                             th:attr="data-img-url=${img.url}, data-img-alt=${img.altText ?: product.name}"
-                            onclick="const m=document.getElementById('main-product-image'); if(m){m.src=this.dataset.imgUrl; m.alt=this.dataset.imgAlt;}">
+                            onclick="const m=document.getElementById('main-product-image'); if(m){m.style.display=''; m.src=this.dataset.imgUrl; m.alt=this.dataset.imgAlt;}">
                         <img th:src="${img.url}"
                              th:alt="${img.altText ?: product.name}"
                              style="max-width:100%; max-height:100%; object-fit:contain;">
@@ -62,14 +66,13 @@
                 </div>
             </div>
 
-            <!-- INFORMACJE GŁÓWNE I CENA -->
+            <!-- INFORMACJE GŁÓWNE I ZAKUP -->
             <div style="flex:1; min-width:260px; display:flex; flex-direction:column; gap:8px;">
                 <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
                     <span class="product-badge" th:text="${product.manufacturerName}">Producent</span>
                     <a th:href="@{/kategorie/{slug}(slug=${product.categorySlug})}"
                        class="win95-btn btn-xs"
                        th:text="${product.categoryName}">Kategoria</a>
-                    <span class="product-badge" style="background:var(--win-dark);" th:text="${product.status}">ACTIVE</span>
                 </div>
 
                 <h1 style="margin:2px 0; font-size:18px; color:var(--win-navy);"
@@ -93,32 +96,57 @@
 
                 <hr class="win95-hr" style="margin:6px 0;">
 
-                <!-- BOX CENY I DOSTĘPNOŚCI -->
-                <div class="win95-dialog-box" style="max-width:none; padding:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-                    <div>
-                        <div class="product-price" style="font-size:20px; margin:0;"
-                             th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
-                            0,00 PLN
+                <!-- BOX CENY, STANU I DODAWANIA DO KOSZYKA -->
+                <div class="win95-dialog-box" style="max-width:none; padding:12px; display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                        <div>
+                            <div class="product-price" style="font-size:20px; margin:0;"
+                                 th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">
+                                0,00 PLN
+                            </div>
+                            <div style="font-size:11px; color:#333; margin-top:2px;">
+                                Cena brutto
+                                <span th:if="${product.vatRate != null}"
+                                      th:text="'(w tym VAT ' + ${#numbers.formatDecimal(product.vatRate, 1, 0)} + '%)'"></span>
+                            </div>
                         </div>
-                        <div style="font-size:11px; color:#333; margin-top:2px;">
-                            Cena brutto
-                            <span th:if="${product.vatRate != null}"
-                                  th:text="'(w tym VAT ' + ${#numbers.formatDecimal(product.vatRate, 1, 0)} + '%)'"></span>
+
+                        <div style="text-align:right;">
+                            <div th:if="${product.stockQuantity > 0}" style="color:#006400; font-weight:bold;">
+                                ✓ Dostępny (<span th:text="${product.stockQuantity}">0</span> szt.)
+                            </div>
+                            <div th:if="${product.stockQuantity <= 0}" style="color:#aa0000; font-weight:bold;">
+                                ✕ Brak w magazynie
+                            </div>
+                            <div th:if="${product.ean != null and !#strings.isEmpty(product.ean)}"
+                                 style="font-size:11px; color:#444; margin-top:2px;">
+                                EAN: <code th:text="${product.ean}">5900000000000</code>
+                            </div>
                         </div>
                     </div>
 
-                    <div style="text-align:right;">
-                        <div th:if="${product.stockQuantity > 0}" style="color:#006400; font-weight:bold;">
-                            ✓ Dostępny (<span th:text="${product.stockQuantity}">0</span> szt.)
-                        </div>
-                        <div th:if="${product.stockQuantity <= 0}" style="color:#aa0000; font-weight:bold;">
-                            ✕ Brak w magazynie
-                        </div>
-                        <div th:if="${product.ean != null and !#strings.isEmpty(product.ean)}"
-                             style="font-size:11px; color:#444; margin-top:2px;">
-                            EAN: <code th:text="${product.ean}">5900000000000</code>
-                        </div>
-                    </div>
+                    <form th:action="@{/koszyk/dodaj}" method="post"
+                          style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:8px; border-top:1px solid var(--win-dark);">
+                        <input type="hidden" name="productId" th:value="${product.id}">
+                        <input type="hidden" name="returnUrl" th:value="@{/produkty/{slug}(slug=${product.slug})}">
+
+                        <label for="product-qty"><strong>Ilość:</strong></label>
+                        <input id="product-qty"
+                               type="number"
+                               name="quantity"
+                               value="1"
+                               min="1"
+                               th:max="${product.stockQuantity > 0 ? product.stockQuantity : 1}"
+                               th:disabled="${product.stockQuantity <= 0}"
+                               class="win95-input qty-input">
+
+                        <button type="submit"
+                                class="win95-btn primary-btn"
+                                th:disabled="${product.stockQuantity <= 0}">
+                            🛒 Dodaj do koszyka
+                        </button>
+                        <a th:href="@{/koszyk}" class="win95-btn">Przejdź do koszyka</a>
+                    </form>
                 </div>
             </div>
         </div>
@@ -139,15 +167,11 @@
                 Brak przypisanych parametrów technicznych dla tego produktu.
             </div>
 
-            <table th:if="${!#lists.isEmpty(attributes)}"
-                   style="width:100%; border-collapse:collapse; border:1px solid var(--win-dark);">
+            <table th:if="${!#lists.isEmpty(attributes)}" class="win95-table">
                 <tbody>
-                <tr th:each="attr, stat : ${attributes}"
-                    th:style="${stat.odd} ? 'background:#f2f2f2;' : 'background:#ffffff;'">
-                    <th style="text-align:left; padding:6px 10px; width:38%; border-bottom:1px solid #d0d0d0; border-right:1px solid #d0d0d0;"
-                        th:text="${attr.name}">Parametr</th>
-                    <td style="padding:6px 10px; border-bottom:1px solid #d0d0d0;"
-                        th:text="${attr.formattedValue()}">Wartość</td>
+                <tr th:each="attr : ${attributes}">
+                    <th style="width:38%;" th:text="${attr.name}">Parametr</th>
+                    <td th:text="${attr.formattedValue()}">Wartość</td>
                 </tr>
                 </tbody>
             </table>
@@ -180,7 +204,7 @@
                         </div>
                         <small th:if="${review.createdAt != null}"
                                style="color:#444;"
-                               th:text="${#strings.substring(review.createdAt.toString(), 0, 10)}">2026-12-24</small>
+                               th:text="${#temporals.format(review.createdAt, 'dd.MM.yyyy')}">24.12.2026</small>
                     </div>
                     <div th:if="${review.title != null and !#strings.isEmpty(review.title)}"
                          style="font-weight:bold; margin-bottom:4px;"
@@ -191,18 +215,6 @@
                 </article>
             </div>
         </div>
-
-        <!-- DEBUG MODELU -->
-        <details style="margin-top:6px;">
-            <summary style="cursor:pointer; font-weight:bold;">Podgląd danych z kontrolera (debug)</summary>
-            <div style="margin-top:6px; font-size:11px; line-height:1.5;">
-                <div><strong>product:</strong> <span th:text="${product}"></span></div>
-                <div><strong>images count:</strong> <span th:text="${#lists.size(images)}"></span></div>
-                <div><strong>attributes count:</strong> <span th:text="${#lists.size(attributes)}"></span></div>
-                <div><strong>reviews count:</strong> <span th:text="${#lists.size(reviews)}"></span></div>
-                <div><strong>averageRating:</strong> <span th:text="${averageRating}"></span></div>
-            </div>
-        </details>
 
     </div>
 </section>

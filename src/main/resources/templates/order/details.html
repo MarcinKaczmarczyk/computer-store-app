@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout('Zamówienie ' + ${order.orderNumber}, 'http://kakuteshop.pl/zamowienie/' + ${order.orderNumber}, ~{::section})}">
+<body>
+<section class="catalog-view">
+
+    <div class="catalog-toolbar">
+        <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="font-size:14px; color:var(--win-navy);"
+                    th:text="'📦 Zamówienie ' + ${order.orderNumber}">Zamówienie</strong>
+            <span class="status-badge"
+                  th:classappend="${order.status.name() == 'PAID' or order.status.name() == 'DELIVERED'} ? ' status-paid'
+                                : (${order.status.name() == 'CANCELLED' or order.status.name() == 'RETURNED'} ? ' status-cancelled' : ' status-awaiting')"
+                  th:text="${order.status}">NEW</span>
+        </div>
+
+        <div style="display:flex; gap:6px;">
+            <a th:href="@{/zamowienie/moje}" sec:authorize="isAuthenticated()" class="win95-btn">Moje zamówienia</a>
+            <a th:href="@{/}" class="win95-btn">← Katalog</a>
+        </div>
+    </div>
+
+    <div class="sunken-panel catalog-scroll-area">
+
+        <div th:if="${message}" class="alert-box alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert-box alert-error" th:text="${error}"></div>
+
+        <div class="two-col-layout" style="margin-bottom:14px;">
+            <!-- INFORMACJE O ZAMÓWIENIU I ADRESIE -->
+            <div class="win95-fieldset" style="margin:0;">
+                <legend>Informacje o zamówieniu</legend>
+                <div class="summary-row">
+                    <span>Data złożenia:</span>
+                    <strong th:text="${#temporals.format(order.placedAt, 'dd.MM.yyyy HH:mm')}">27.12.2026 17:00</strong>
+                </div>
+                <div class="summary-row">
+                    <span>E-mail klienta:</span>
+                    <strong th:text="${order.customerEmail}">klient@domena.pl</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Metoda dostawy:</span>
+                    <strong th:text="${order.deliveryMethodName}">Kurier</strong>
+                </div>
+                <div th:if="${order.customerComment != null}" class="summary-row">
+                    <span>Uwagi:</span>
+                    <span th:text="${order.customerComment}">Uwagi</span>
+                </div>
+
+                <hr class="win95-hr">
+
+                <div th:each="addr : ${order.addresses}">
+                    <strong th:text="${addr.type.name() == 'SHIPPING' ? 'Adres dostawy:' : 'Adres rozliczeniowy:'}">Adres:</strong>
+                    <div style="margin-top:4px; line-height:1.45;">
+                        <div th:text="${addr.recipientName}">Jan Kowalski</div>
+                        <div>
+                            <span th:text="${addr.street} + ' ' + ${addr.buildingNumber}">ul. Przykładowa 1</span><span
+                                th:if="${addr.apartmentNumber != null}" th:text="'/' + ${addr.apartmentNumber}"></span>
+                        </div>
+                        <div th:text="${addr.postalCode} + ' ' + ${addr.city} + ' (' + ${addr.countryCode} + ')'">40-001 Katowice (PL)</div>
+                        <div th:if="${addr.phoneNumber != null}" th:text="'Tel.: ' + ${addr.phoneNumber}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATUS PŁATNOŚCI I PONOWIENIE -->
+            <div class="win95-fieldset" style="margin:0;">
+                <legend>Płatność</legend>
+
+                <div th:if="${order.latestPayment != null}">
+                    <div class="summary-row">
+                        <span>Operator:</span>
+                        <strong th:text="${order.latestPayment.provider}">PAYU</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Status:</span>
+                        <span class="status-badge"
+                              th:classappend="${order.latestPayment.status.name() == 'COMPLETED'} ? ' status-completed'
+                                            : (${order.latestPayment.status.name() == 'FAILED' or order.latestPayment.status.name() == 'CANCELLED'} ? ' status-failed' : ' status-pending')"
+                              th:text="${order.latestPayment.status}">PENDING</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>ID transakcji:</span>
+                        <code th:text="${order.latestPayment.externalTransactionId}">MOCK-123</code>
+                    </div>
+                    <div th:if="${order.latestPayment.paidAt != null}" class="summary-row">
+                        <span>Opłacono:</span>
+                        <strong th:text="${#temporals.format(order.latestPayment.paidAt, 'dd.MM.yyyy HH:mm')}"></strong>
+                    </div>
+                </div>
+
+                <!-- PRZYCISK POWROTU DO OTWARTEJ BRAMKI -->
+                <div th:if="${order.status.name() == 'AWAITING_PAYMENT' and order.latestPayment != null
+                              and (order.latestPayment.status.name() == 'PENDING' or order.latestPayment.status.name() == 'CREATED')}"
+                     style="margin-top:10px;">
+                    <a th:href="@{/platnosci/{id}(id=${order.latestPayment.id})}"
+                       class="win95-btn primary-btn"
+                       style="width:100%; padding:7px;">
+                        💳 Przejdź do bramki płatności
+                    </a>
+                </div>
+
+                <!-- PONOWIENIE PO BŁĘDNEJ PŁATNOŚCI -->
+                <div th:if="${order.status.name() == 'AWAITING_PAYMENT'
+                              and (order.latestPayment == null or order.latestPayment.status.name() == 'FAILED')}"
+                     style="margin-top:10px;">
+                    <hr class="win95-hr">
+                    <form th:action="@{/platnosci/zamowienie/{nr}/ponow(nr=${order.orderNumber})}"
+                          method="post"
+                          class="win95-form">
+                        <label for="retry-provider"><strong>Ponów płatność online:</strong></label>
+                        <select id="retry-provider" name="provider" class="win95-input">
+                            <option th:each="p : ${onlineProviders}" th:value="${p}" th:text="${p}">PAYU</option>
+                        </select>
+                        <button type="submit" class="win95-btn primary-btn">↻ Zapłać ponownie</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABELA PRODUKTÓW W ZAMÓWIENIU -->
+        <h3 style="margin:0 0 8px 0; color:var(--win-navy);">Zamówione produkty</h3>
+        <table class="win95-table">
+            <thead>
+            <tr>
+                <th>Produkt</th>
+                <th style="width:90px;">Ilość</th>
+                <th style="width:130px;">Cena jedn.</th>
+                <th style="width:80px;">VAT</th>
+                <th style="width:140px;">Razem</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${order.items}">
+                <td>
+                    <a th:href="@{/produkty/{slug}(slug=${item.productSlug})}"
+                       th:text="${item.productName}"
+                       style="font-weight:bold; color:var(--win-navy); text-decoration:none;">Produkt</a>
+                </td>
+                <td th:text="${item.quantity} + ' szt.'">1 szt.</td>
+                <td th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</td>
+                <td th:text="${#numbers.formatDecimal(item.vatRate, 1, 0)} + '%'">23%</td>
+                <td>
+                    <strong th:text="${#numbers.formatDecimal(item.totalAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</strong>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- ROZLICZENIE KWOT -->
+        <div class="win95-dialog-box" style="margin-top:12px; margin-left:auto; max-width:340px;">
+            <div class="summary-row">
+                <span>Wartość produktów:</span>
+                <strong th:text="${#numbers.formatDecimal(order.productsAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</strong>
+            </div>
+            <div class="summary-row">
+                <span>Koszt dostawy:</span>
+                <strong th:text="${#numbers.formatDecimal(order.deliveryAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</strong>
+            </div>
+            <div th:if="${order.discountAmount != null and order.discountAmount.signum() > 0}" class="summary-row">
+                <span>Rabat:</span>
+                <strong th:text="'-' + ${#numbers.formatDecimal(order.discountAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</strong>
+            </div>
+            <div class="summary-row summary-row-total">
+                <span>Suma całkowita:</span>
+                <span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' PLN'">0,00 PLN</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+</body>
+</html>

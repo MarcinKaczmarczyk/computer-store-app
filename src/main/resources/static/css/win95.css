@@ -691,3 +691,188 @@ body {
     border-bottom: 1px solid var(--win-white);
     margin: 4px 0;
 }
+/* MINIATURY PRODUKTÓW Z BAZY */
+.product-thumb-img {
+    background: var(--win-white);
+    border: 1px solid var(--win-dark);
+    height: 120px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-thumb-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-thumb-fallback {
+    font-size: 28px;
+    color: var(--win-dark);
+}
+
+.product-title a {
+    color: var(--win-navy);
+    text-decoration: none;
+}
+
+.product-title a:hover {
+    text-decoration: underline;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.product-actions form {
+    flex: 1;
+    display: flex;
+}
+
+.product-actions form .win95-btn {
+    width: 100%;
+}
+
+/* TABELE WIN95 (KOSZYK, ZAMÓWIENIA) */
+.win95-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--win-white);
+    border: 1px solid var(--win-dark);
+}
+
+.win95-table th {
+    background: var(--win-gray);
+    border-top: 2px solid var(--win-white);
+    border-left: 2px solid var(--win-white);
+    border-right: 1px solid var(--win-dark);
+    border-bottom: 2px solid var(--win-dark);
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.win95-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #d4d4d4;
+    vertical-align: middle;
+}
+
+.win95-table tr:nth-child(even) td {
+    background: #f6f6f6;
+}
+
+.qty-input {
+    width: 58px;
+    text-align: center;
+}
+
+/* LAYOUT DWUKOLUMNOWY (CHECKOUT I SZCZEGÓŁY ZAMÓWIENIA) */
+.two-col-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .two-col-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.win95-fieldset {
+    border: 1px solid var(--win-dark);
+    box-shadow: inset 1px 1px 0 var(--win-white);
+    padding: 10px 12px;
+    margin: 0 0 12px 0;
+    background: var(--win-gray);
+}
+
+.win95-fieldset legend {
+    font-weight: bold;
+    padding: 0 6px;
+    color: var(--win-navy);
+}
+
+.radio-option-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--win-white);
+    border: 1px solid var(--win-dark);
+    cursor: pointer;
+}
+
+.radio-option-card:hover {
+    background: #fffff0;
+}
+
+/* BADGE STATUSÓW ZAMÓWIEŃ I PŁATNOŚCI */
+.status-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--win-white);
+    background: var(--win-navy);
+}
+
+.status-paid,
+.status-completed,
+.status-delivered {
+    background: #006400;
+}
+
+.status-awaiting,
+.status-pending,
+.status-created,
+.status-processing,
+.status-shipped {
+    background: #9a6700;
+}
+
+.status-cancelled,
+.status-failed,
+.status-returned {
+    background: #aa0000;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.summary-row-total {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--win-navy);
+    border-top: 1px solid var(--win-dark);
+    margin-top: 6px;
+    padding-top: 8px;
+}
+
+.btn-danger {
+    color: #990000;
+    font-weight: bold;
+}
+
+.btn-success {
+    color: #005500;
+    font-weight: bold;
+}
+
+.pagination-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}

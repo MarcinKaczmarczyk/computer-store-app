@@ -6,7 +6,9 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import pl.uekat.kakuteshop.model.catalog.ProductImage;
 import pl.uekat.kakuteshop.model.catalog.dto.ProductImageDto;
+import pl.uekat.kakuteshop.model.catalog.dto.ProductPrimaryImageView;
 
+import java.util.Collection;
 import java.util.List;
 
 @Repository
@@ -25,4 +27,16 @@ public interface ProductImageRepository extends JpaRepository<ProductImage, Long
             order by pi.primaryImage desc, pi.displayOrder asc, pi.id asc
             """)
     List<ProductImageDto> findAllByProductIdOrdered(@Param("productId") Long productId);
+
+    @Query("""
+        select new pl.uekat.kakuteshop.model.catalog.dto.ProductPrimaryImageView(
+            pi.product.id,
+            pi.url
+        )
+        from ProductImage pi
+        where pi.product.id in :productIds
+        order by pi.primaryImage desc, pi.displayOrder asc, pi.id asc
+        """)
+    List<ProductPrimaryImageView> findImagesByProductIds(@Param("productIds") Collection<Long> productIds);
+
 }
